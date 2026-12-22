@@ -516,9 +516,7 @@ EN = {
 'Fogos de artifício sobre o palco do festival durante o show de Geraldo Azevedo, com a testeira azul e amarela e estrelas luminosas': "Fireworks over the festival stage during Geraldo Azevedo's concert, with the blue and yellow header and glowing stars",
 'Fora da tela, os mesmos elementos viram volume. As estrelas se acendem, as flores sobem pelas laterais e o casario vira cenário para fotos, ao lado de painéis com versos dos artistas.': "Off screen, the same elements take on volume. The stars light up, the flowers climb the sides and the townhouses become a photo backdrop, next to panels with the artists' lyrics.",
 'O Festival de Natal Equatorial acontece desde 2022 na Praça Maria Aragão, em São Luís, com shows gratuitos que reúnem artistas nacionais e maranhenses. Em 2026, nos dias 18 e 19 de dezembro, chegou à quinta edição.': 'Festival de Natal Equatorial has taken place since 2022 at Praça Maria Aragão, in São Luís, Brazil, with free concerts that bring together artists from Maranhão and across the country. On December 18 and 19, 2026, it reached its fifth edition.',
-'O azul é a base. Amarelo, vermelho e laranja entram como luz.': 'Blue is the base. Yellow, red and orange come in as light.',
 'O redesign da marca de um festival de música gratuito em São Luís, feito para a edição especial de 5 anos.': 'The brand redesign of a free music festival in São Luís, Brazil, made for its special 5-year edition.',
-'O universo visual junta o Natal e a cidade: casarões e igreja em amarelo, flores, luas, sóis e estrelas de oito pontas. A faixa de sóis e estrelas funciona como moldura, e uma textura granulada cobre as cores chapadas.': 'The visual world brings Christmas and the city together: townhouses and a church in yellow, flowers, moons, suns and eight-pointed stars. The band of suns and stars works as a frame, and a grainy texture covers the flat colors.',
 'Orquestra e coro no palco diante do telão com luas, estrelas e a assinatura da Equatorial': 'Orchestra and choir on stage in front of the screen with moons, stars and the Equatorial logo',
 'Orquestra e maestro no palco, com a nova marca no telão ao fundo': 'Orchestra and conductor on stage, with the new logo on the screen behind them',
 'Paleta de cores da marca Festival de Natal': 'Festival de Natal color palette',
@@ -581,6 +579,10 @@ EN = {
 'Vermelho': 'Red',
 
 'O desafio do redesign era deixar a marca mais regional, com mais cara de festival e um logo mais legível, sem perder a identidade da patrocinadora, a Equatorial.': 'The challenge of the redesign was to make the brand more regional, with more of a festival feel and a more legible logo, without losing the identity of the sponsor, Equatorial.',
+
+'A regionalidade veio da arquitetura. O Maranhão tem uma herança colonial muito forte, com casarões cobertos de azulejos portugueses, e foi daí que a identidade partiu.': 'The regional character came from the architecture. Maranhão has a very strong colonial heritage, with old mansions covered in Portuguese tiles, and that is where the identity started.',
+'O azul continuou bem forte, porque é o tom da Equatorial. Amarelo, vermelho e laranja entram como luz.': "Blue stayed very strong, because it is Equatorial's color. Yellow, red and orange come in as light.",
+'Ornamentos, arabescos, flores locais e texturas dão a cara de festival, ao lado de luas, sóis e estrelas de oito pontas.': 'Ornaments, arabesques, local flowers and textures bring the festival feel, alongside moons, suns and eight-pointed stars.',
 
 # ---------- idioma ----------
 "Idioma": "Language",

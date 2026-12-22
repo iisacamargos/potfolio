@@ -418,10 +418,11 @@ h+='''
 h+=sec('Contexto','''<p>O Festival de Natal Equatorial acontece desde 2022 na Praça Maria Aragão, em São Luís, com shows gratuitos que reúnem artistas nacionais e maranhenses. Em 2026, nos dias 18 e 19 de dezembro, chegou à quinta edição.</p>
         <p>A marca já existia. A edição de 5 anos foi a ocasião para redesenhá-la e construir um universo visual em torno dela.</p>''')
 h+=sec('Redesign','''<p>O desafio do redesign era deixar a marca mais regional, com mais cara de festival e um logo mais legível, sem perder a identidade da patrocinadora, a Equatorial.</p>
-<p>A estrutura foi mantida: a estrela no pingo do i, o arco que separa as duas linhas e a composição empilhada. O desenho das letras mudou. "festival" ganhou peso, e "Natal" trocou os traços finos e o ornamento do N por uma serifa mais sólida, que se lê melhor de longe e em tamanho pequeno.</p>
+        <p>A estrutura foi mantida: a estrela no pingo do i, o arco que separa as duas linhas e a composição empilhada. O desenho das letras mudou. "festival" ganhou peso, e "Natal" trocou os traços finos e o ornamento do N por uma serifa mais sólida, que se lê melhor de longe e em tamanho pequeno.</p>
         <p>Uma faixa com "5 anos" completa a assinatura comemorativa e pode sair quando a edição passar.</p>''')
-h+=sec('Identidade','''<p>O universo visual junta o Natal e a cidade: casarões e igreja em amarelo, flores, luas, sóis e estrelas de oito pontas. A faixa de sóis e estrelas funciona como moldura, e uma textura granulada cobre as cores chapadas.</p>
-        <p>O azul é a base. Amarelo, vermelho e laranja entram como luz.</p>''')
+h+=sec('Identidade','''<p>A regionalidade veio da arquitetura. O Maranhão tem uma herança colonial muito forte, com casarões cobertos de azulejos portugueses, e foi daí que a identidade partiu.</p>
+        <p>O azul continuou bem forte, porque é o tom da Equatorial. Amarelo, vermelho e laranja entram como luz.</p>
+        <p>Ornamentos, arabescos, flores locais e texturas dão a cara de festival, ao lado de luas, sóis e estrelas de oito pontas.</p>''')
 h+=colors('marca Festival de Natal',[
  dict(name='Azul Royal',hex='0C18A8',cmyk='100 89 16 2'),
  dict(name='Azul Noite',hex='171472',cmyk='100 94 29 29'),
