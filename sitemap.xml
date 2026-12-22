@@ -51,6 +51,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://isadoracamargo.com.br/en/projects/nt-sessions.html"/>
   </url>
   <url>
+    <loc>https://isadoracamargo.com.br/projetos/festival-de-natal-equatorial.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://isadoracamargo.com.br/projetos/festival-de-natal-equatorial.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://isadoracamargo.com.br/en/projects/festival-de-natal-equatorial.html"/>
+  </url>
+  <url>
+    <loc>https://isadoracamargo.com.br/en/projects/festival-de-natal-equatorial.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://isadoracamargo.com.br/projetos/festival-de-natal-equatorial.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://isadoracamargo.com.br/en/projects/festival-de-natal-equatorial.html"/>
+  </url>
+  <url>
     <loc>https://isadoracamargo.com.br/projetos/anju-mace.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://isadoracamargo.com.br/projetos/anju-mace.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://isadoracamargo.com.br/en/projects/anju-mace.html"/>
@@ -99,15 +109,5 @@
     <loc>https://isadoracamargo.com.br/en/projects/zouti.html</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://isadoracamargo.com.br/projetos/zouti.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://isadoracamargo.com.br/en/projects/zouti.html"/>
-  </url>
-  <url>
-    <loc>https://isadoracamargo.com.br/projetos/festival-de-natal-equatorial.html</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://isadoracamargo.com.br/projetos/festival-de-natal-equatorial.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://isadoracamargo.com.br/en/projects/festival-de-natal-equatorial.html"/>
-  </url>
-  <url>
-    <loc>https://isadoracamargo.com.br/en/projects/festival-de-natal-equatorial.html</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://isadoracamargo.com.br/projetos/festival-de-natal-equatorial.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://isadoracamargo.com.br/en/projects/festival-de-natal-equatorial.html"/>
   </url>
 </urlset>
