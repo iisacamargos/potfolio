@@ -2156,12 +2156,13 @@ a.is-case:hover strong {
     height: 100%;
   }
 
-  .work-tile--feature:last-child {
+  /* destaque sem dois cards depois dele: ocupa a linha inteira */
+  .work-tile--feature:is(:last-child, :has(+ .work-tile--feature)) {
     grid-column: 1 / -1;
     grid-row: auto;
   }
 
-  .work-tile--feature:last-child .work-media {
+  .work-tile--feature:is(:last-child, :has(+ .work-tile--feature)) .work-media {
     aspect-ratio: 5 / 2;
     height: auto;
   }
