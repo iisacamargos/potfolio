@@ -43,6 +43,7 @@ EN = {
 "02 famílias": "02 families",
 "03 famílias": "03 families",
 "01 família": "01 family",
+"10 cores · HEX · RGB · CMYK": "10 colors · HEX · RGB · CMYK",
 "05 cores · HEX · RGB · CMYK": "05 colors · HEX · RGB · CMYK",
 "05 cores · HEX · RGB": "05 colors · HEX · RGB",
 "04 cores · HEX · RGB": "04 colors · HEX · RGB",
@@ -571,6 +572,16 @@ EN = {
 'Pausar': 'Pause',
 'Posição no vídeo': 'Position in the video',
 'Tela cheia': 'Full screen',
+
+'Azul Royal': 'Royal Blue',
+'Azul Noite': 'Night Blue',
+'Ouro': 'Gold',
+'Céu Noturno': 'Night Sky',
+
+'Azul Claro': 'Light Blue',
+'Laranja': 'Orange',
+'Amarelo': 'Yellow',
+'Vermelho': 'Red',
 
 # ---------- idioma ----------
 "Idioma": "Language",

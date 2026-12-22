@@ -422,13 +422,16 @@ h+=sec('Redesign','''<p>A estrutura foi mantida: a estrela no pingo do i, o arco
 h+=sec('Identidade','''<p>O universo visual junta o Natal e a cidade: casarões e igreja em amarelo, flores, luas, sóis e estrelas de oito pontas. A faixa de sóis e estrelas funciona como moldura, e uma textura granulada cobre as cores chapadas.</p>
         <p>O azul é a base. Amarelo, vermelho e laranja entram como luz.</p>''')
 h+=colors('marca Festival de Natal',[
- dict(name='Azul Escuro',hex='0C18A8'),
- dict(name='Azul Médio',hex='003E91'),
- dict(name='Azul Claro',hex='00AAE8'),
- dict(name='Vermelho',hex='E94539'),
- dict(name='Laranja',hex='FF6100'),
- dict(name='Amarelo',hex='FECC07'),
- dict(name='Branco',hex='FFFFFF')],cols=4)
+ dict(name='Azul Royal',hex='0C18A8',cmyk='100 89 16 2'),
+ dict(name='Azul Noite',hex='171472',cmyk='100 94 29 29'),
+ dict(name='Azul Médio',hex='003E91',cmyk='100 82 20 4'),
+ dict(name='Azul Claro',hex='00AAE8',cmyk='74 14 0 0'),
+ dict(name='Ouro',hex='E8A82B',cmyk='8 38 95 1'),
+ dict(name='Laranja',hex='E5732A',cmyk='5 66 96 0'),
+ dict(name='Amarelo',hex='FECC07',cmyk='0 21 96 0'),
+ dict(name='Vermelho',hex='E94539',cmyk='0 87 83 0'),
+ dict(name='Céu Noturno',hex='282568',cmyk='100 97 32 22'),
+ dict(name='Preto',hex='000000',cmyk='0 0 0 100')],note='HEX · RGB · CMYK',cols=5)
 h+=sec('Comercial','''<p>Na divulgação, a identidade virou um comercial de 30 segundos. A estrela da marca recorta as imagens de cada artista, e as janelas dos casarões apresentam as outras atrações, até a chamada com data e local.</p>''')
 h+=vid('natal-comercial',1920,1080,'Comercial do Festival de Natal: público e palco à noite, a marca sobre os casarões, os artistas recortados por estrelas coloridas e a chamada para 18 e 19 de dezembro na Praça Maria Aragão',cls='media--player').replace('</video>','''</video>
       <div class="player" role="group" aria-label="Controles do vídeo">
@@ -464,7 +467,7 @@ h+=sec('Time','''<dl class="time">
           <div><dt>Direção de arte e design</dt><dd>Isadora Camargo</dd></div>
           <div><dt>Curadoria artística</dt><dd>Rafaello Ramundo</dd></div>
           <div><dt>Edição de vídeo</dt><dd>Mose</dd></div>
-          <div><dt>Design</dt><dd>Felipe Foster</dd></div>
+          <div><dt>Design</dt><dd>Felipe Foster<br>Fernando Torres</dd></div>
         </dl>''')
 h+=foot('novo-traco','Novo Traço')
 open('projetos/festival-de-natal-equatorial.html','w').write(h)
