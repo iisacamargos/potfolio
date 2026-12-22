@@ -1,7 +1,7 @@
 # Traduções PT-BR -> EN. Chave = texto exato da página em português.
 EN = {
 # ---------- comuns ----------
-"Designer · Identidade visual e branding": "Designer · Visual identity and branding",
+"Designer gráfica · Identidade visual e branding": "Graphic designer · Visual identity and branding",
 "Projetos": "Projects",
 "Sobre": "About",
 "Contato": "Contact",
@@ -335,10 +335,10 @@ EN = {
 "identidade visual, submarca, orquestra, música, direção de arte": "visual identity, sub-brand, orchestra, music, art direction",
 
 # ---------- HOME ----------
-"Isadora Camargo — Designer de Identidade Visual e Branding em São Paulo": "Isadora Camargo — Visual Identity and Branding Designer in São Paulo",
-"Designer de identidade visual e branding em São Paulo. Diretora de Arte na Novo Traço, cria identidades, sistemas de marca e guidelines.": "Visual identity and branding designer in São Paulo, Brazil. Art Director at Novo Traço, creating identities, brand systems and guidelines.",
-"Isadora Camargo — Designer · Identidade Visual e Branding": "Isadora Camargo — Designer · Visual Identity and Branding",
-"Isadora Camargo — Designer · Identidade visual e branding": "Isadora Camargo — Designer · Visual identity and branding",
+"Isadora Camargo — Designer Gráfica em São Paulo · Identidade Visual e Branding": "Isadora Camargo — Graphic Designer in São Paulo · Visual Identity and Branding",
+"Designer gráfica em São Paulo, com foco em identidade visual e branding. Diretora de Arte na Novo Traço, cria identidades, sistemas de marca e guidelines.": "Graphic designer in São Paulo, Brazil, focused on visual identity and branding. Art Director at Novo Traço, creating identities, brand systems and guidelines.",
+"Isadora Camargo — Designer Gráfica · Identidade Visual e Branding": "Isadora Camargo — Graphic Designer · Visual Identity and Branding",
+"Isadora Camargo — Designer gráfica · Identidade visual e branding": "Isadora Camargo — Graphic designer · Visual identity and branding",
 "Base": "Based in",
 "Hoje": "Now",
 "Diretora de Arte, Novo Traço": "Art Director, Novo Traço",
@@ -387,7 +387,7 @@ EN = {
 "Dez 2021 — Jan 2023": "Dec 2021 — Jan 2023",
 "Designer Júnior": "Junior Designer",
 "Fev 2020 — Nov 2021": "Feb 2020 — Nov 2021",
-"Diretora de Arte e Designer de Identidade Visual": "Art Director and Visual Identity Designer",
+"Diretora de Arte e Designer Gráfica": "Art Director and Graphic Designer",
 "Sistemas de marca": "Brand systems",
 "Guidelines de marca": "Brand guidelines",
 "Direção de arte": "Art direction",

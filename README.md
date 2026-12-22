@@ -1,6 +1,6 @@
 # isadoracamargo.com
 
-Portfólio de Isadora Camargo — designer de identidade visual e branding.
+Portfólio de Isadora Camargo — designer gráfica, identidade visual e branding.
 
 Site estático (HTML + CSS), publicado pelo GitHub Pages no domínio `isadoracamargo.com`.
 
