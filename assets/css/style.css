@@ -2367,13 +2367,6 @@ picture {
   margin-top: min(1.65vw, 28px);
 }
 
-/* 8 cores no tablet: duas linhas de quatro, sem sobra */
-@media (min-width: 601px) and (max-width: 900px) {
-  .cs:has(> :nth-child(8):last-child) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 /* O texto das seções vai até o fim da linha, em todos os cases */
 .section-body.prose {
   max-width: none;
