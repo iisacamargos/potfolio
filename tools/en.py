@@ -537,6 +537,7 @@ EN = {
 'Redesign da marca do Festival de Natal Equatorial para a edição especial de 5 anos, em São Luís do Maranhão: logo, identidade visual, telões e cenografia. Projeto de Isadora Camargo.': 'Brand redesign of Festival de Natal Equatorial for its special 5-year edition in São Luís, Brazil: logo, visual identity, stage screens and set design. A project by Isadora Camargo.',
 'redesign, identidade visual, festival, música, Natal, São Luís, motion, cenografia': 'redesign, visual identity, festival, music, Christmas, São Luís, motion, set design',
 'Festival de Natal Equatorial — Identidade visual': 'Festival de Natal Equatorial — Visual identity',
+'Novo Traço e Equatorial': 'Novo Traço and Equatorial',
 'Local': 'Location',
 'Redesign': 'Redesign',
 'Cenografia': 'Set design',
