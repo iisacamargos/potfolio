@@ -151,3 +151,17 @@
     }
   });
 })();
+
+/* Vídeo com áudio: começa mudo; ao ligar o som, volta para o início. */
+(() => {
+  document.querySelectorAll(".media--som").forEach((fig) => {
+    const video = fig.querySelector("video");
+    const button = fig.querySelector(".som");
+    button.addEventListener("click", () => {
+      video.muted = !video.muted;
+      button.setAttribute("aria-pressed", String(!video.muted));
+      if (!video.muted) video.currentTime = 0;
+      video.play().catch(() => {});
+    });
+  });
+})();

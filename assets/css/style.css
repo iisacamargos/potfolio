@@ -2135,3 +2135,59 @@ picture {
     animation: none;
   }
 }
+
+/* Ficha do time no fim do case */
+.time {
+  margin: 0;
+}
+
+.time div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.time div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.time dt {
+  color: var(--ink-soft);
+}
+
+.time dd {
+  margin: 0;
+}
+
+/* Vídeo com áudio: toca mudo e o botão liga o som */
+.media--som {
+  position: relative;
+}
+
+.som {
+  position: absolute;
+  right: clamp(12px, 2vw, 28px);
+  bottom: clamp(12px, 2vw, 28px);
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.som:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.som[aria-pressed="false"] span:last-child,
+.som[aria-pressed="true"] span:first-child {
+  display: none;
+}

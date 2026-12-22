@@ -556,6 +556,16 @@ EN = {
 'Três telões na chamada A seguir no palco, Gilsons: imagens da banda, a faixa de sóis e estrelas e o nome em vermelho': 'Three screens announcing Gilsons as next on stage: footage of the band, the band of suns and stars and the name in red',
 'Três telões no encerramento: no centro, Feliz Natal, até o ano que vem; nas laterais, flores e luas': 'Three screens at the closing: in the center, Feliz Natal, até o ano que vem (Merry Christmas, see you next year); on the sides, flowers and moons',
 
+'Comercial': 'Commercial',
+'Na divulgação, a identidade virou um comercial de 30 segundos. A estrela da marca recorta as imagens de cada artista, e as janelas dos casarões apresentam as outras atrações, até a chamada com data e local.': "To promote the festival, the identity became a 30-second commercial. The brand's star frames the footage of each artist, and the windows of the townhouses introduce the other acts, leading to the call with date and place.",
+'Comercial do Festival de Natal: público e palco à noite, a marca sobre os casarões, os artistas recortados por estrelas coloridas e a chamada para 18 e 19 de dezembro na Praça Maria Aragão': 'Festival de Natal commercial: crowd and stage at night, the logo above the townhouses, the artists framed by colorful stars and the call for December 18 and 19 at Praça Maria Aragão',
+'Ativar som': 'Sound on',
+'Desativar som': 'Sound off',
+'Time': 'Team',
+'Direção de arte e design': 'Art direction and design',
+'Curadoria artística': 'Artistic curation',
+'Edição de vídeo': 'Video editing',
+
 # ---------- idioma ----------
 "Idioma": "Language",
 "Idioma: Português (Brasil)": "Language: English",

@@ -429,6 +429,9 @@ h+=colors('marca Festival de Natal',[
  dict(name='Laranja',hex='FF6100'),
  dict(name='Amarelo',hex='FECC07'),
  dict(name='Branco',hex='FFFFFF')],cols=4)
+h+=sec('Comercial','''<p>Na divulgação, a identidade virou um comercial de 30 segundos. A estrela da marca recorta as imagens de cada artista, e as janelas dos casarões apresentam as outras atrações, até a chamada com data e local.</p>''')
+h+=vid('natal-comercial',1920,1080,'Comercial do Festival de Natal: público e palco à noite, a marca sobre os casarões, os artistas recortados por estrelas coloridas e a chamada para 18 e 19 de dezembro na Praça Maria Aragão',cls='media--som').replace('</video>','''</video>
+      <button class="som" type="button" aria-pressed="false"><span>Ativar som</span><span>Desativar som</span></button>''')
 h+=sec('Telões','''<p>No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. A mesma lógica vale para a noite inteira, das boas-vindas às chamadas de cada artista e ao encerramento.</p>''')
 h+=vid('natal-teloes-boas-vindas',1920,606,'Três telões na abertura: no centro, Sejam bem-vindos sobre uma estrela amarela; nas laterais, flores amarelas sobre azul',cls='media--teloes')
 h+=vid('natal-teloes',1920,606,'Os três telões do palco lado a lado: a animação das flores e luas atravessa os painéis laterais e o telão central, que termina na marca Festival de Natal 5 anos',cls='media--teloes')
@@ -451,6 +454,12 @@ h+=img('natal-equatorial/palco-fogos.jpg',2000,1333,'Fogos de artifício sobre o
 h+=grid([('natal-equatorial/palco-logo.jpg',2000,1124,'Banda tocando diante do telão azul com a nova marca, luas e flores amarelas'),('natal-equatorial/palco-flora.jpg',2000,1124,'Banda tocando diante do telão com flores em coral e amarelo sobre azul')])
 h+=img('natal-equatorial/orquestra.jpg',2000,1333,'Orquestra e maestro no palco, com a nova marca no telão ao fundo')
 h+=grid([('natal-equatorial/palco-cenografia.jpg',2000,1125,'Público diante do palco, com a marca no medalhão da testeira, arabescos amarelos e flores nas laterais'),('natal-equatorial/palco-orquestra.jpg',2000,1125,'Orquestra e coro no palco diante do telão com luas, estrelas e a assinatura da Equatorial')])
+h+=sec('Time','''<dl class="time">
+          <div><dt>Direção de arte e design</dt><dd>Isadora Camargo</dd></div>
+          <div><dt>Curadoria artística</dt><dd>Rafaello Ramundo</dd></div>
+          <div><dt>Edição de vídeo</dt><dd>Mose</dd></div>
+          <div><dt>Design</dt><dd>Felipe Foster</dd></div>
+        </dl>''')
 h+=foot('novo-traco','Novo Traço')
 open('projetos/festival-de-natal-equatorial.html','w').write(h)
 
