@@ -1995,12 +1995,25 @@ a.is-case:hover strong {
   margin-inline: auto;
 }
 
+/* Texto dos capítulos: vai até a margem direita, sem sobra de coluna */
+.section-body.prose {
+  max-width: none;
+}
+
+.section-body > .prose {
+  max-width: none;
+}
+
 /* Ficha do time: ocupa a coluna de texto inteira, na mesma linha dos parágrafos */
 .section-body > .time {
   max-width: none;
 }
 
 @media (min-width: 1729px) {
+  .section-body {
+    font-size: 17px;
+  }
+
   .case-title {
     font-size: clamp(104px, 6vw, 144px);
   }
@@ -2013,6 +2026,18 @@ a.is-case:hover strong {
 @media (min-width: 2200px) {
   body {
     font-size: 16px;
+  }
+
+  /* Texto na metade da página: duas colunas, nas linhas 7 e 10 do grid */
+  main > .section > .section-body.prose:not(:has(> .time)),
+  main > .section > .section-body > .prose {
+    columns: 2;
+    column-gap: var(--gap);
+  }
+
+  /* com mais de um parágrafo, nenhum se parte entre as colunas */
+  .section-body p:not(:only-child) {
+    break-inside: avoid;
   }
 
   /* Capítulo: texto num terço, imagem nos outros dois */
