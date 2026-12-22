@@ -128,10 +128,12 @@ def vid(name,w,h,label,bleed=True,band=None,cls=''):
     if cls: c+=' '+cls
     st=''
     if band: c+=' media--band'; st=f' style="--band:{band}"'
+    # versão leve para celular, quando existe assets/video/<nome>-m.mp4
+    mob=f'        <source media="(max-width: 700px)" src="../assets/video/{name}-m.mp4" type="video/mp4">\n' if os.path.exists(f'assets/video/{name}-m.mp4') else ''
     return f'''
     <figure class="{c}"{st}>
       <video class="autoplay" width="{w}" height="{h}" muted loop playsinline preload="none" poster="../assets/video/{name}.jpg" aria-label="{label}">
-        <source src="../assets/video/{name}.webm" type="video/webm">
+{mob}        <source src="../assets/video/{name}.webm" type="video/webm">
         <source src="../assets/video/{name}.mp4" type="video/mp4">
       </video>
     </figure>
