@@ -53,7 +53,7 @@ def head(slug,title,desc,ogimg,ogw,ogh,ogalt,keywords,fonts=''):
   <header class="topbar">
     <div class="wrap">
       <a href="../">Isadora Camargo</a>
-      <span>Designer · Identidade visual e branding</span>
+      <span>Designer gráfica · Identidade visual e branding</span>
       <nav>
         <a href="../#projetos">Projetos</a>
         <a href="../#contato">Contato</a>
