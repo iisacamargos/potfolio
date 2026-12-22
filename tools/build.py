@@ -406,17 +406,21 @@ h+=foot('be-brave','Be Brave Lab')
 open('projetos/zouti.html','w').write(h)
 
 # ============ NATAL EQUATORIAL ============
+from natal_type import GLYPHS
 n[0]=0
-h=head('festival-de-natal-equatorial','Festival de Natal Equatorial','Redesign da marca do Festival de Natal Equatorial para a edição especial de 5 anos, em São Luís do Maranhão: logo, identidade visual, telões e cenografia. Projeto de Isadora Camargo.','assets/img/natal-equatorial/capa.jpg',1920,1080,'Arte do Festival de Natal 5 anos: a marca dentro de uma estrela azul sobre casarões amarelos, com moldura de sóis e estrelas','redesign, identidade visual, festival, música, Natal, São Luís, motion, cenografia')
+h=head('festival-de-natal-equatorial','Festival de Natal Equatorial','Redesign da marca do Festival de Natal Equatorial para a edição especial de 5 anos, em São Luís do Maranhão: logo, identidade visual, telões e cenografia. Projeto de Isadora Camargo.','assets/img/natal-equatorial/capa.jpg',1459,768,'Tela do Festival de Natal: a marca de 5 anos numa estrela azul, entre luas e flores amarelas','redesign, identidade visual, festival, música, Natal, São Luís, motion, cenografia')
 h+=casehead('Festival de Natal<br>Equatorial','O redesign da marca de um festival de música gratuito em São Luís, feito para a edição especial de 5 anos.',
  [('Cliente','Equatorial'),('Ano','2026'),('Local','São Luís, MA'),('Escopo','Redesign de marca, identidade visual, telões e cenografia')])
-h+=img('natal-equatorial/capa.jpg',1920,1080,'Arte do Festival de Natal 5 anos: a marca dentro de uma estrela azul sobre casarões amarelos, com moldura de sóis e estrelas e a fita 2026',lazy=False)
+h+=vid('natal-loop',1920,768,'Animação do telão central: flores, luas e faixas de sóis e estrelas sobre azul, até a marca Festival de Natal 5 anos aparecer')
+h+='''
+    <div class="logo-hero logo-hero--white">
+      <img src="../assets/img/natal-equatorial/logo-5-anos.svg" width="351" height="234" alt="Nova marca do Festival de Natal em azul e dourado, com a faixa 5 anos">
+    </div>
+'''
 h+=sec('Contexto','''<p>O Festival de Natal Equatorial acontece desde 2022 na Praça Maria Aragão, em São Luís, com shows gratuitos que reúnem artistas nacionais e maranhenses. Em 2026, nos dias 18 e 19 de dezembro, chegou à quinta edição.</p>
         <p>A marca já existia. A edição de 5 anos foi a ocasião para redesenhá-la e construir um universo visual em torno dela.</p>''')
 h+=sec('Redesign','''<p>A estrutura foi mantida: a estrela no pingo do i, o arco que separa as duas linhas e a composição empilhada. O desenho das letras mudou. "festival" ganhou peso, e "Natal" trocou os traços finos e o ornamento do N por uma serifa mais sólida, que se lê melhor de longe e em tamanho pequeno.</p>
         <p>Uma faixa com "5 anos" completa a assinatura comemorativa e pode sair quando a edição passar.</p>''')
-h+=grid([('natal-equatorial/antes.jpg',950,950,'Antes: a marca anterior do Festival de Natal, com letras de traço fino e um ornamento circular no N'),('natal-equatorial/depois.jpg',950,950,'Depois: a nova marca do Festival de Natal, com letras mais pesadas e a faixa 5 anos')])
-h+=img('natal-equatorial/versoes.jpg',1920,1080,'Versões da nova marca sobre preto e sobre branco: com a faixa 5 anos, com a assinatura da Equatorial e sem a faixa')
 h+=sec('Identidade','''<p>O universo visual junta o Natal e a cidade: casarões e igreja em amarelo, flores, luas, sóis e estrelas de oito pontas. A faixa de sóis e estrelas funciona como moldura, e uma textura granulada cobre as cores chapadas.</p>
         <p>O azul é a base. Amarelo, vermelho e laranja entram como luz.</p>''')
 h+=colors('marca Festival de Natal',[
@@ -427,17 +431,21 @@ h+=colors('marca Festival de Natal',[
  dict(name='Laranja',hex='FF6100'),
  dict(name='Amarelo',hex='FECC07'),
  dict(name='Branco',hex='FFFFFF')],cols=4)
-h+=img('natal-equatorial/tipografia.jpg',1920,1080,'Tipografia da marca sobre amarelo: Packard New Style para títulos grandes, Sinhala MN para números ou datas e Times para letras menores')
-h+=sec('Telões','''<p>No palco, a identidade ganha movimento. Um loop para o telão central e dois para os painéis laterais percorrem flores, luas e faixas de estrelas. No centro, a animação termina na marca. Nas laterais, numa árvore de Natal sobre o casario. As chamadas de cada artista usam a mesma faixa de sóis e estrelas.</p>''')
-h+=vid('natal-loop',1920,768,'Animação do telão central: flores, luas e faixas de sóis e estrelas sobre azul, até a marca Festival de Natal 5 anos aparecer')
+h+=sec('Tipografia','''<p>A Packard New Style, de serifas arredondadas e ar artesanal, fica com os títulos grandes. A Sinhala MN marca números e datas, e a Times cuida das letras menores.</p>''')
 h+='''
-    <div class="media-grid">'''+''.join(vid(f'natal-lateral-{k}',540,1080,t,bleed=False) for k,t in (('esq','Animação do painel lateral esquerdo: flores, lua e uma árvore de Natal sobre os casarões amarelos'),('dir','Animação do painel lateral direito: flores, lua e uma árvore de Natal sobre os casarões amarelos')))+'''    </div>
+    <div class="ty-tiles" aria-hidden="true">'''+''.join(f'<div style="--c:#{bg};--i:#{fg}">{GLYPHS[k]}</div>' for k,bg,fg in (('Na','0C18A8','FECC07'),('Si','E94539','FFFFFF'),('Ti','FECC07','0C18A8')))+'''</div>
 '''
+h+=types('marca Festival de Natal',[
+ dict(family='Packard New Style',svg='packard',use='Títulos grandes',style='Serifa display',weights='Bold'),
+ dict(family='Sinhala MN',svg='sinhala',use='Números e datas',style='Sem serifa com contraste',weights='Bold'),
+ dict(family='Times',svg='times',use='Letras menores',style='Serifa clássica',weights='Bold')])
+h+=sec('Telões','''<p>No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. As chamadas de cada artista usam a mesma faixa de sóis e estrelas.</p>''')
+h+=vid('natal-teloes',1920,606,'Os três telões do palco lado a lado: a animação das flores e luas atravessa os painéis laterais e o telão central, que termina na marca Festival de Natal 5 anos')
 h+=vid('natal-gilsons',1920,768,'Chamada animada do telão: A seguir no palco, Gilsons, com imagens da banda e a faixa de sóis e estrelas')
 h+=sec('Cenografia','''<p>Fora da tela, os mesmos elementos viram volume. As estrelas se acendem, as flores sobem pelas laterais e o casario vira cenário para fotos, ao lado de painéis com versos dos artistas.</p>''')
 h+=img('natal-equatorial/cenografia-1.jpg',1920,1080,'Projeto 3D da cenografia: painel instagramável com casarões, estrelas luminosas e o medalhão da marca, entre muros de cartazes')
 h+=grid([('natal-equatorial/cenografia-2.jpg',1920,1080,'Projeto 3D da cenografia: detalhe do painel com azulejos de flores, luas e estrelas atrás dos casarões'),('natal-equatorial/cenografia-3.jpg',1920,1080,'Projeto 3D da cenografia: pórtico com arabescos dourados, cordão de luzes e casarões recortados em camadas')])
-h+=img('natal-equatorial/copo.jpg',1600,1000,'Copo amarelo do festival com a marca em azul, casarões na base e recortes dos cartazes')
+h+=img('natal-equatorial/copo.png',605,786,'Copo amarelo do festival com a marca em azul, casarões na base e recortes dos cartazes').replace('media media--bleed','media media--cut')
 h+=sec('Redes','''<p>Nas redes, a identidade apresenta a história do festival. Um Reels relembra quem já subiu ao palco, e cada ano ganha a sua combinação de estrela, lua e flores.</p>''')
 h+=vid('natal-reels',720,1280,'Trecho do Reels Quem já subiu nesse palco: a abertura com a marca e os artistas de 2023, Seu Jorge, Vitor Kley e Maria Gadú',band='#0C18A8')
 h+=sec('No palco','''<p>Em dezembro de 2026, a marca ocupou a testeira, os telões e a boca de cena na Praça Maria Aragão.</p>''')
