@@ -15,12 +15,14 @@
   --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --gutter: clamp(16px, 4vw, 48px);
-  --max: 1320px;
-  /* Largura máxima das imagens sangradas: tela de um MacBook Pro 16" */
-  --bleed-max: 1728px;
-  --col-label: minmax(0, 1fr);
-  --col-content: minmax(0, 2fr);
+  /* A página ocupa a tela inteira; só a margem cresce com ela */
+  --gutter: clamp(16px, 4vw, 140px);
+  --max: none;
+  --bleed-max: 100vw;
+  /* Grid único: 12 colunas. As linhas fortes são os quartos (1, 4, 7 e 10):
+     título na 1, texto na 7, fichas nos quartos */
+  --grid: repeat(12, minmax(0, 1fr));
+  --gap: 24px;
 }
 
 *,
@@ -123,8 +125,16 @@ html.lenis body {
 
 .section-grid {
   display: grid;
-  grid-template-columns: 56px var(--col-label) var(--col-content);
-  gap: 0 24px;
+  grid-template-columns: var(--grid);
+  gap: 0 var(--gap);
+}
+
+.section-grid > .section-title {
+  grid-column: 2 / 7;
+}
+
+.section-grid > .section-body {
+  grid-column: 7 / -1;
 }
 
 .section-num {
@@ -176,8 +186,8 @@ html.lenis body {
 
 .hero {
   display: grid;
-  grid-template-columns: var(--col-label) var(--col-content);
-  gap: 32px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px var(--gap);
   padding: 64px 0 56px;
 }
 
@@ -419,6 +429,12 @@ html.lenis body {
 /* Respiro antes da linha que abre um novo capítulo depois de imagens */
 .media + .section,
 .media-grid + .section,
+.media-row + .section,
+.split + .section,
+.split + .split > .section,
+.media + .split > .section,
+.media-grid + .split > .section,
+.media-row + .split > .section,
 .lv-band + .section,
 .arch + .section,
 .pal + .section,
@@ -1060,6 +1076,10 @@ a.is-case:hover strong {
     grid-template-columns: 40px minmax(0, 1fr);
   }
 
+  .section-grid > .section-title {
+    grid-column: 2;
+  }
+
   .section-grid > .section-body,
   .projects {
     grid-column: 1 / -1;
@@ -1188,6 +1208,7 @@ a.is-case:hover strong {
 
 .ds {
   padding: clamp(40px, 5vw, 80px) 0;
+  container-type: inline-size;
 }
 
 .ds-head {
@@ -1203,20 +1224,36 @@ a.is-case:hover strong {
 
 .cs {
   display: grid;
-  grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
-  gap: 32px clamp(16px, 2vw, 32px);
+  /* sempre em cima do grid: quartos; com 5 ou 6 cores, sextos */
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 32px var(--gap);
   margin: 0;
   padding: clamp(18px, 2vw, 28px) 0 0;
   list-style: none;
+}
+
+.cs {
+  --cols: 4;
+}
+
+.cs:has(> :nth-child(5):last-child),
+.cs:has(> :nth-child(6):last-child) {
+  --cols: 6;
 }
 
 .cs-item {
   min-width: 0;
 }
 
+/* número ímpar de cores: a primeira ocupa duas colunas e a linha fecha */
+.cs-item:first-child:nth-last-child(odd) {
+  grid-column: span 2;
+}
+
 .cs-chip {
   position: relative;
-  aspect-ratio: 3 / 4;
+  /* mesma altura para todas, inclusive a dupla: 4/3 da coluna simples */
+  height: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols) * var(--chip, 1.333));
   background: var(--c);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
 }
@@ -1280,14 +1317,15 @@ a.is-case:hover strong {
 
 .ts-row {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 64px);
+  grid-template-columns: var(--grid);
+  gap: 24px var(--gap);
   align-items: end;
   padding: clamp(28px, 4vw, 56px) 0;
   border-bottom: 1px solid var(--line);
 }
 
 .ts-spec {
+  grid-column: 1 / 10;
   min-width: 0;
 }
 
@@ -1308,6 +1346,7 @@ a.is-case:hover strong {
 }
 
 .ts-meta {
+  grid-column: 10 / -1;
   display: grid;
   gap: 10px;
   margin: 0;
@@ -1346,19 +1385,36 @@ a.is-case:hover strong {
 }
 
 @media (max-width: 900px) {
-  .cs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .cs:has(> :nth-child(5):last-child),
+  .cs:has(> :nth-child(6):last-child) {
+    --cols: 3;
   }
 
   .ts-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
+
+  .ts-spec,
+  .ts-meta {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .ts-spec {
+    grid-column: 1 / 9;
+  }
+
+  .ts-meta {
+    grid-column: 9 / -1;
+  }
 }
 
 @media (max-width: 600px) {
-  .cs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .cs.cs {
+    --cols: 2;
+    --gap: 16px;
   }
 }
 
@@ -1373,6 +1429,22 @@ a.is-case:hover strong {
   align-items: baseline;
   padding: 16px 0 20px;
   border-top: 1px solid var(--line);
+}
+
+/* número e título nas mesmas colunas das seções */
+@media (min-width: 901px) {
+  .work-head {
+    grid-template-columns: var(--grid);
+  }
+
+  .work-head .section-title {
+    grid-column: 2 / 7;
+  }
+
+  .work-head .view-toggle {
+    grid-column: 7 / -1;
+    justify-self: end;
+  }
 }
 
 .view-toggle {
@@ -1752,13 +1824,20 @@ a.is-case:hover strong {
 .contact-big {
   display: block;
   width: fit-content;
-  font-size: min(clamp(26px, 3.6vw, 48px), calc((100vw - 2 * var(--gutter)) / 13.6));
+  font-size: min(clamp(26px, 3.6vw, 48px), calc((100vw - 2 * var(--gutter)) / var(--fit, 13.6)));
   white-space: nowrap;
   word-break: normal;
 }
 
 .contact-big + .contact-big {
   margin-top: 0.25em;
+}
+
+/* com o texto na metade direita, a conta é sobre meia tela */
+@media (min-width: 901px) {
+  .contact-big {
+    --fit: 28;
+  }
 }
 
 /* Celulares bem estreitos: o topo aperta um pouco para tudo caber */
@@ -1896,6 +1975,170 @@ a.is-case:hover strong {
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
+  }
+}
+
+/* ==========================================================
+   Telas largas
+   tools/grid.py agrupa as imagens dos cases em .split e .media-row.
+   Até 2199px os grupos não existem para o layout: tudo empilhado.
+   ========================================================== */
+
+.split,
+.media-row {
+  display: contents;
+}
+
+/* Imagem que fica na coluna (letras, animação do logo): não cresce sem limite */
+.media:not(.media--bleed, .media-grid > .media) {
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+/* Ficha do time: ocupa a coluna de texto inteira, na mesma linha dos parágrafos */
+.section-body > .time {
+  max-width: none;
+}
+
+@media (min-width: 1729px) {
+  .case-title {
+    font-size: clamp(104px, 6vw, 144px);
+  }
+
+  .cs {
+    --chip: 1;
+  }
+}
+
+@media (min-width: 2200px) {
+  body {
+    font-size: 16px;
+  }
+
+  /* Capítulo: texto num terço, imagem nos outros dois */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  /* o texto acompanha a imagem enquanto ela passa */
+  .split > .section,
+  .split > .case-head {
+    position: sticky;
+    top: 88px;
+    margin-left: var(--gutter);
+    margin-right: calc(var(--gutter) / 2);
+  }
+
+  .split > .section {
+    grid-template-columns: 40px minmax(0, 1fr);
+    border-top: 0;
+  }
+
+  .split > .section > .section-title {
+    grid-column: 2;
+  }
+
+  .split > .section > .section-body {
+    grid-column: 2;
+    margin-top: 32px;
+  }
+
+  .split > .case-head .case-title {
+    font-size: 3.9vw;
+  }
+
+  .split > .case-head .case-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .split > .media,
+  .split > .media-grid,
+  .split > .logo-hero,
+  .split > .lv-band {
+    width: auto;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .split > .lv-band,
+  .split > .logo-hero {
+    margin-right: var(--gutter);
+  }
+
+  .split > .logo-hero {
+    align-self: stretch;
+  }
+
+  /* o respiro entre capítulos vale para o grupo, não só para o texto */
+  .split > .section.section {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .split:has(> .section) {
+    margin-top: clamp(56px, 5vw, 120px);
+  }
+
+  /* Imagens seguidas dividem a linha: mesma altura, sem corte */
+  .media-row {
+    display: flex;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
+  .media-row > * {
+    flex: var(--r) 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .media-row--in {
+    width: auto;
+    margin-left: 0;
+    gap: var(--gap);
+  }
+
+  .cs {
+    --chip: 0.6;
+  }
+
+  /* Imagem que ficou sozinha na linha: não passa da altura da tela */
+  main > .media--bleed:not(.media--teloes, .media--band) > video,
+  main > .media--bleed:not(.media--teloes, .media--band) > picture > img {
+    max-height: 42vw;
+    object-fit: cover;
+  }
+
+  /* Home: destaque em dois terços, os dois cases seguintes empilhados ao lado */
+  .works {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .work-tile--feature {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .work-tile--feature .work-media {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .work-tile--feature:last-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .work-tile--feature:last-child .work-media {
+    aspect-ratio: 5 / 2;
+    height: auto;
   }
 }
 
