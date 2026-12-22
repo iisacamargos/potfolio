@@ -8,8 +8,8 @@ from en import EN
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://isadoracamargo.com.br'
 SLUGS = ['novo-traco', 'orquestra-novo-traco', 'nt-records', 'nt-sessions', 'latinjazz-brazil',
-         'anju-mace', 'aquarie', 'be-brave', 'funnel-builder', 'zouti']
-HIDDEN = {'latinjazz-brazil'}  # cases ocultos por enquanto: fora da home e do sitemap
+         'anju-mace', 'aquarie', 'be-brave', 'funnel-builder', 'zouti', 'festival-de-natal-equatorial']
+HIDDEN = {'latinjazz-brazil', 'festival-de-natal-equatorial'}  # cases ocultos por enquanto: fora da home e do sitemap
 IDS = {'projetos': 'projects', 'sobre': 'about', 'contato': 'contact'}
 
 FLAG_BR = '<span class="flag flag--br" aria-hidden="true"></span>'

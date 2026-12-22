@@ -405,6 +405,22 @@ h+=sec('Resultado','''<p>Um conjunto de templates com regras claras de cor, tipo
 h+=foot('be-brave','Be Brave Lab')
 open('projetos/zouti.html','w').write(h)
 
+# ============ NATAL EQUATORIAL ============
+n[0]=0
+h=head('festival-de-natal-equatorial','Festival de Natal Equatorial','Redesign da marca do Festival de Natal Equatorial para a edição especial de 5 anos, em São Luís do Maranhão. Projeto de Isadora Camargo.','assets/img/natal-equatorial/palco-logo.jpg',2000,1124,'Palco do Festival de Natal Equatorial à noite, com a banda tocando diante do telão azul com a nova marca','redesign, identidade visual, festival, música, Natal, São Luís')
+h+=casehead('Festival de Natal<br>Equatorial','O redesign da marca de um festival de música gratuito, feito para a edição especial de 5 anos.',
+ [('Cliente','Equatorial'),('Ano','2026'),('Local','São Luís, MA'),('Escopo','Redesign de marca')])
+h+=img('natal-equatorial/palco-logo.jpg',2000,1124,'Palco do Festival de Natal Equatorial à noite, com a banda tocando diante do telão azul com a nova marca, luas e folhagens amarelas',lazy=False)
+h+=sec('Contexto','''<p>O Festival de Natal Equatorial acontece desde 2022 na Praça Maria Aragão, em São Luís, com shows gratuitos que reúnem artistas nacionais e maranhenses. Em 2026, nos dias 18 e 19 de dezembro, chegou à quinta edição.</p>
+        <p>A marca já existia. Para a edição de 5 anos, ela passou por um redesign.</p>''')
+h+=sec('Marca','''<p>A nova assinatura combina duas vozes: "festival" em letras sem serifa e "Natal" em serifa, separadas por um arco. Uma estrela ocupa o lugar do pingo do i, e uma faixa marca os 5 anos.</p>''')
+h+=grid([('natal-equatorial/detalhe-logo.jpg',1600,1065,'Detalhe do telão com a marca Festival de Natal, a estrela sobre o i, o arco e a faixa 5 anos'),('natal-equatorial/detalhe-flora.jpg',1600,1066,'Detalhe do telão com folhagens em coral e amarelo sobre azul e faixas de sóis e estrelas')])
+h+=sec('No palco','''<p>No telão, a marca ganha um universo próprio: folhagens em coral e amarelo, luas e faixas de sóis e estrelas sobre fundo azul.</p>''')
+h+=img('natal-equatorial/palco-flora.jpg',2000,1124,'Palco visto da plateia: a banda toca diante do telão com folhagens em coral e amarelo, luas e faixas de sóis e estrelas sobre azul')
+h+=foot('novo-traco','Novo Traço')
+h=h.replace('<meta name="author"','<meta name="robots" content="noindex">\n  <meta name="author"',1)  # rascunho: oculto por enquanto
+open('projetos/festival-de-natal-equatorial.html','w').write(h)
+
 # versão em inglês + seletor de idioma
 import runpy
 runpy.run_path(os.path.join(HERE, 'optimize.py'))
