@@ -2065,15 +2065,12 @@ picture {
 
 /* ---------- Festival de Natal Equatorial ---------- */
 
-/* Logo sobre branco, na largura das imagens */
-.logo-hero--white {
-  width: min(100vw, var(--bleed-max));
-  margin-left: calc(50% - min(50vw, var(--bleed-max) / 2));
+/* Logo sobre o fundo do site, logo depois da capa */
+.logo-hero--marca {
   border: 0;
-  background: #fff;
 }
 
-.logo-hero--white img {
+.logo-hero--marca img {
   width: min(66%, 680px);
 }
 
@@ -2112,4 +2109,26 @@ picture {
 
 .ty-tiles svg {
   height: 46%;
+}
+
+/* Três telões num vídeo só (sincronizados): o recorte deixa o fundo do site
+   aparecer entre as telas, no lugar do preto do arquivo */
+.media--teloes {
+  position: relative;
+  aspect-ratio: 2414 / 664;
+  overflow: hidden;
+}
+
+.media--teloes video {
+  position: absolute;
+  top: -10.843%;
+  left: -3.024%;
+  width: 106.048%;
+  max-width: none;
+  height: auto;
+  clip-path: polygon(2.852% 91.089%, 2.852% 8.911%, 15.742% 8.911%, 15.742% 91.089%, 17.461% 91.089%, 17.461% 8.911%, 82.539% 8.911%, 82.539% 91.089%, 84.258% 91.089%, 84.258% 8.911%, 97.148% 8.911%, 97.148% 91.089%);
+}
+
+.media--teloes + .media {
+  margin-top: min(1.65vw, 28px);
 }

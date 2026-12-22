@@ -413,7 +413,7 @@ h+=casehead('Festival de Natal<br>Equatorial','O redesign da marca de um festiva
  [('Cliente','Equatorial'),('Ano','2026'),('Local','São Luís, MA'),('Escopo','Redesign de marca, identidade visual, telões e cenografia')])
 h+=vid('natal-loop',1920,768,'Animação do telão central: flores, luas e faixas de sóis e estrelas sobre azul, até a marca Festival de Natal 5 anos aparecer')
 h+='''
-    <div class="logo-hero logo-hero--white">
+    <div class="logo-hero logo-hero--marca">
       <img src="../assets/img/natal-equatorial/logo-5-anos.svg" width="351" height="234" alt="Nova marca do Festival de Natal em azul e dourado, com a faixa 5 anos">
     </div>
 '''
@@ -440,7 +440,7 @@ h+=types('marca Festival de Natal',[
  dict(family='Sinhala MN',svg='sinhala',use='Números e datas',style='Sem serifa com contraste',weights='Bold'),
  dict(family='Times',svg='times',use='Letras menores',style='Serifa clássica',weights='Bold')])
 h+=sec('Telões','''<p>No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. As chamadas de cada artista usam a mesma faixa de sóis e estrelas.</p>''')
-h+=vid('natal-teloes',1920,606,'Os três telões do palco lado a lado: a animação das flores e luas atravessa os painéis laterais e o telão central, que termina na marca Festival de Natal 5 anos')
+h+=vid('natal-teloes',1920,606,'Os três telões do palco lado a lado: a animação das flores e luas atravessa os painéis laterais e o telão central, que termina na marca Festival de Natal 5 anos',cls='media--teloes')
 h+=vid('natal-gilsons',1920,768,'Chamada animada do telão: A seguir no palco, Gilsons, com imagens da banda e a faixa de sóis e estrelas')
 h+=sec('Cenografia','''<p>Fora da tela, os mesmos elementos viram volume. As estrelas se acendem, as flores sobem pelas laterais e o casario vira cenário para fotos, ao lado de painéis com versos dos artistas.</p>''')
 h+=img('natal-equatorial/cenografia-1.jpg',1920,1080,'Projeto 3D da cenografia: painel instagramável com casarões, estrelas luminosas e o medalhão da marca, entre muros de cartazes')
