@@ -510,7 +510,6 @@ EN = {
 'Banda tocando diante do telão azul com a nova marca, luas e flores amarelas': 'Band playing in front of the blue screen with the new logo, moons and yellow flowers',
 'Banda tocando diante do telão com flores em coral e amarelo sobre azul': 'Band playing in front of the screen with coral and yellow flowers on blue',
 'Capa do projeto Festival de Natal Equatorial: a marca numa estrela azul': 'Festival de Natal Equatorial project cover: the logo in a blue star',
-'Chamada animada do telão: A seguir no palco, Gilsons, com imagens da banda e a faixa de sóis e estrelas': 'Animated screen announcement: next on stage, Gilsons, with footage of the band and the band of suns and stars',
 'Copo amarelo do festival com a marca em azul, casarões na base e recortes dos cartazes': 'Yellow festival cup with the logo in blue, townhouses at the base and cut-outs from the posters',
 'Em dezembro de 2026, a marca ocupou a testeira, os telões e a boca de cena na Praça Maria Aragão.': 'In December 2026, the brand took over the stage header, the screens and the stage front at Praça Maria Aragão.',
 'Fogos de artifício sobre o palco do festival durante o show de Geraldo Azevedo, com a testeira azul e amarela e estrelas luminosas': "Fireworks over the festival stage during Geraldo Azevedo's concert, with the blue and yellow header and glowing stars",
@@ -546,7 +545,7 @@ EN = {
 'Nova marca do Festival de Natal em azul e dourado, com a faixa 5 anos': 'New Festival de Natal logo in blue and gold, with the 5-year ribbon',
 'Os três telões do palco lado a lado: a animação das flores e luas atravessa os painéis laterais e o telão central, que termina na marca Festival de Natal 5 anos': 'The three stage screens side by side: the animation of flowers and moons crosses the side panels and the main screen, which ends on the Festival de Natal 5-year logo',
 'Animação do telão do Festival de Natal: flores, luas e estrelas sobre azul, até a marca de 5 anos aparecer': 'Festival de Natal stage screen animation: flowers, moons and stars on blue, until the 5-year logo appears',
-'No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. As chamadas de cada artista usam a mesma faixa de sóis e estrelas.': 'On stage, the identity moves across three screens: a main one and a vertical panel on each side. The animation was designed for the set, with flowers, moons and bands of stars passing from one screen to the next. In the center, it ends on the logo. On the sides, on a Christmas tree over the townhouses. The announcements for each artist use the same band of suns and stars.',
+'No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. A mesma lógica vale para a noite inteira, das boas-vindas às chamadas de cada artista e ao encerramento.': 'On stage, the identity moves across three screens: a main one and a vertical panel on each side. The animation was designed for the set, with flowers, moons and bands of stars passing from one screen to the next. In the center, it ends on the logo. On the sides, on a Christmas tree over the townhouses. The same logic runs through the whole night, from the welcome to the announcements for each artist and the closing.',
 'A Packard New Style, de serifas arredondadas e ar artesanal, fica com os títulos grandes. A Sinhala MN marca números e datas, e a Times cuida das letras menores.': 'Packard New Style, with its rounded serifs and handcrafted feel, takes the large titles. Sinhala MN marks numbers and dates, and Times handles the smaller text.',
 'Tipografia da marca Festival de Natal': 'Festival de Natal typography',
 'Títulos grandes': 'Large titles',
@@ -563,6 +562,10 @@ EN = {
 'Bastidores': 'Backstage',
 'A identidade também chegou aos bastidores. As placas dos camarins usam uma só estrutura, e o nome de cada atração se ajusta à largura da faixa.': "The identity also reached the backstage. The dressing room signs share a single structure, and each act's name adjusts to the width of the band.",
 'Placas de camarim que se alternam no mesmo lugar: Gilsons, Roberta Sá, Samba de Mina, Geraldo Azevedo, Raíz Tribal e Banda do Professor': 'Dressing room signs alternating in the same spot: Gilsons, Roberta Sá, Samba de Mina, Geraldo Azevedo, Raíz Tribal and Banda do Professor',
+
+'Três telões na abertura: no centro, Sejam bem-vindos sobre uma estrela amarela; nas laterais, flores amarelas sobre azul': 'Three screens at the opening: in the center, Sejam bem-vindos (welcome) on a yellow star; on the sides, yellow flowers on blue',
+'Três telões na chamada A seguir no palco, Gilsons: imagens da banda, a faixa de sóis e estrelas e o nome em vermelho': 'Three screens announcing Gilsons as next on stage: footage of the band, the band of suns and stars and the name in red',
+'Três telões no encerramento: no centro, Feliz Natal, até o ano que vem; nas laterais, flores e luas': 'Three screens at the closing: in the center, Feliz Natal, até o ano que vem (Merry Christmas, see you next year); on the sides, flowers and moons',
 
 # ---------- idioma ----------
 "Idioma": "Language",
