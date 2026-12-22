@@ -506,7 +506,6 @@ EN = {
 # ---------- NATAL EQUATORIAL ----------
 'A estrutura foi mantida: a estrela no pingo do i, o arco que separa as duas linhas e a composição empilhada. O desenho das letras mudou. "festival" ganhou peso, e "Natal" trocou os traços finos e o ornamento do N por uma serifa mais sólida, que se lê melhor de longe e em tamanho pequeno.': 'The structure stayed: the star dotting the i, the arc separating the two lines and the stacked composition. The lettering changed. "festival" gained weight, and "Natal" swapped the thin strokes and the ornament on the N for a sturdier serif that reads better from a distance and at small sizes.',
 'A marca já existia. A edição de 5 anos foi a ocasião para redesenhá-la e construir um universo visual em torno dela.': 'The brand already existed. The 5-year edition was the occasion to redraw it and build a visual world around it.',
-'Animação do telão central: flores, luas e faixas de sóis e estrelas sobre azul, até a marca Festival de Natal 5 anos aparecer': 'Main screen animation: flowers, moons and bands of suns and stars on blue, until the Festival de Natal 5-year logo appears',
 'Azul Médio': 'Medium Blue',
 'Banda tocando diante do telão azul com a nova marca, luas e flores amarelas': 'Band playing in front of the blue screen with the new logo, moons and yellow flowers',
 'Banda tocando diante do telão com flores em coral e amarelo sobre azul': 'Band playing in front of the screen with coral and yellow flowers on blue',

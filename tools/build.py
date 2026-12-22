@@ -410,9 +410,8 @@ n[0]=0
 h=head('festival-de-natal-equatorial','Festival de Natal Equatorial','Redesign da marca do Festival de Natal Equatorial para a edição especial de 5 anos, em São Luís do Maranhão: logo, identidade visual, telões e cenografia. Projeto de Isadora Camargo.','assets/img/natal-equatorial/capa.jpg',1459,768,'Tela do Festival de Natal: a marca de 5 anos numa estrela azul, entre luas e flores amarelas','redesign, identidade visual, festival, música, Natal, São Luís, motion, cenografia')
 h+=casehead('Festival de Natal<br>Equatorial','O redesign da marca de um festival de música gratuito em São Luís, feito para a edição especial de 5 anos.',
  [('Cliente','Novo Traço e Equatorial'),('Ano','2026'),('Local','São Luís, MA'),('Escopo','Redesign de marca, identidade visual, telões e cenografia')])
-h+=vid('natal-loop',1920,768,'Animação do telão central: flores, luas e faixas de sóis e estrelas sobre azul, até a marca Festival de Natal 5 anos aparecer')
 h+='''
-    <div class="logo-hero logo-hero--marca">
+    <div class="logo-hero">
       <img src="../assets/img/natal-equatorial/logo-5-anos.svg" width="351" height="234" alt="Nova marca do Festival de Natal em azul e dourado, com a faixa 5 anos">
     </div>
 '''

@@ -2065,19 +2065,6 @@ picture {
 
 /* ---------- Festival de Natal Equatorial ---------- */
 
-/* Logo sobre o fundo do site, logo depois da capa */
-.logo-hero--marca {
-  border: 0;
-}
-
-.logo-hero--marca img {
-  width: min(66%, 680px);
-}
-
-.media + .logo-hero {
-  margin-top: 0;
-}
-
 /* Peça recortada, direto sobre o fundo da página */
 .media--cut {
   display: flex;
