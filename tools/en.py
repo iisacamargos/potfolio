@@ -528,7 +528,6 @@ EN = {
 'Redesign de marca, identidade visual, telões e cenografia': 'Brand redesign, visual identity, stage screens and set design',
 'São Luís, MA': 'São Luís, Brazil',
 'Telões': 'Stage screens',
-'Trecho do Reels Quem já subiu nesse palco: a abertura com a marca e os artistas de 2023, Seu Jorge, Vitor Kley e Maria Gadú': 'Excerpt from the Reel about who has played on this stage: the opening with the logo and the 2023 artists, Seu Jorge, Vitor Kley and Maria Gadú',
 'Uma faixa com "5 anos" completa a assinatura comemorativa e pode sair quando a edição passar.': 'A ribbon reading "5 anos" (5 years) completes the commemorative logo and can come off once the edition is over.',
 'Redesign da marca do Festival de Natal Equatorial para a edição especial de 5 anos, em São Luís do Maranhão: logo, identidade visual, telões e cenografia. Projeto de Isadora Camargo.': 'Brand redesign of Festival de Natal Equatorial for its special 5-year edition in São Luís, Brazil: logo, visual identity, stage screens and set design. A project by Isadora Camargo.',
 'redesign, identidade visual, festival, música, Natal, São Luís, motion, cenografia': 'redesign, visual identity, festival, music, Christmas, São Luís, motion, set design',
@@ -546,7 +545,7 @@ EN = {
 'Animação do telão do Festival de Natal: flores, luas e estrelas sobre azul, até a marca de 5 anos aparecer': 'Festival de Natal stage screen animation: flowers, moons and stars on blue, until the 5-year logo appears',
 'No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. A mesma lógica vale para a noite inteira, das chamadas de cada artista ao encerramento.': 'On stage, the identity moves across three screens: a main one and a vertical panel on each side. The animation was designed for the set, with flowers, moons and bands of stars passing from one screen to the next. In the center, it ends on the logo. On the sides, on a Christmas tree over the townhouses. The same logic runs through the whole night, from the announcements for each artist to the closing.',
 
-'Nas redes, a identidade apresenta a história do festival. Um Reels relembra quem já subiu ao palco, e cada ano ganha a sua combinação de estrela, lua e flores.': "On social media, the identity tells the festival's story. A Reel looks back at who has played on its stage, and each year gets its own mix of star, moon and flowers.",
+'Nas redes, a identidade apresenta a história do festival. Um Reels anuncia a edição de 5 anos. Outro relembra quem já subiu ao palco, e nele cada ano ganha a sua combinação de estrela, lua e flores.': "On social media, the identity tells the festival's story. One Reel announces the 5-year edition. Another looks back at who has played on its stage, and in it each year gets its own mix of star, moon and flowers.",
 
 'Três telões na chamada A seguir no palco, Gilsons: imagens da banda, a faixa de sóis e estrelas e o nome em vermelho': 'Three screens announcing Gilsons as next on stage: footage of the band, the band of suns and stars and the name in red',
 'Três telões no encerramento: no centro, Feliz Natal, até o ano que vem; nas laterais, flores e luas': 'Three screens at the closing: in the center, Feliz Natal, até o ano que vem (Merry Christmas, see you next year); on the sides, flowers and moons',
@@ -581,6 +580,10 @@ EN = {
 'A regionalidade veio da arquitetura. O Maranhão tem uma herança colonial muito forte, com casarões cobertos de azulejos portugueses, e foi daí que a identidade partiu.': 'The regional character came from the architecture. Maranhão has a very strong colonial heritage, with old mansions covered in Portuguese tiles, and that is where the identity started.',
 'O azul continuou bem forte, porque é o tom da Equatorial. Amarelo, vermelho e laranja entram como luz.': "Blue stayed very strong, because it is Equatorial's color. Yellow, red and orange come in as light.",
 'Ornamentos, arabescos, flores locais e texturas dão a cara de festival, ao lado de luas, sóis e estrelas de oito pontas.': 'Ornaments, arabesques, local flowers and textures bring the festival feel, alongside moons, suns and eight-pointed stars.',
+
+'Ver a primeira publicação no Instagram': 'See the first post on Instagram',
+'Ver a segunda publicação no Instagram': 'See the second post on Instagram',
+'Ver o perfil @festnatalslz no Instagram': 'See the @festnatalslz profile on Instagram',
 
 # ---------- idioma ----------
 "Idioma": "Language",

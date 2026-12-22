@@ -449,8 +449,13 @@ h+=sec('Cenografia','''<p>Fora da tela, os mesmos elementos viram volume. As est
 h+=img('natal-equatorial/cenografia-1.jpg',1920,1080,'Projeto 3D da cenografia: painel instagramável com casarões, estrelas luminosas e o medalhão da marca, entre muros de cartazes')
 h+=grid([('natal-equatorial/cenografia-2.jpg',1920,1080,'Projeto 3D da cenografia: detalhe do painel com azulejos de flores, luas e estrelas atrás dos casarões'),('natal-equatorial/cenografia-3.jpg',1920,1080,'Projeto 3D da cenografia: pórtico com arabescos dourados, cordão de luzes e casarões recortados em camadas')])
 h+=img('natal-equatorial/copo.png',605,786,'Copo amarelo do festival com a marca em azul, casarões na base e recortes dos cartazes').replace('media media--bleed','media media--cut')
-h+=sec('Redes','''<p>Nas redes, a identidade apresenta a história do festival. Um Reels relembra quem já subiu ao palco, e cada ano ganha a sua combinação de estrela, lua e flores.</p>''')
-h+=vid('natal-reels',720,1280,'Trecho do Reels Quem já subiu nesse palco: a abertura com a marca e os artistas de 2023, Seu Jorge, Vitor Kley e Maria Gadú',band='transparent')
+h+=sec('Redes','''<p>Nas redes, a identidade apresenta a história do festival. Um Reels anuncia a edição de 5 anos. Outro relembra quem já subiu ao palco, e nele cada ano ganha a sua combinação de estrela, lua e flores.</p>''')
+h+='''
+    <div class="insta">'''+''.join(f'''
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/{u}/" data-instgrm-version="14"><a class="link" href="https://www.instagram.com/{u}/" target="_blank" rel="noopener">{t}</a></blockquote>''' for u,t in (('p/DfSuEbOzzX1','Ver a primeira publicação no Instagram'),('p/DfX_DklzZi7','Ver a segunda publicação no Instagram'),('festnatalslz','Ver o perfil @festnatalslz no Instagram')))+'''
+    </div>
+    <script async src="https://www.instagram.com/embed.js"></script>
+'''
 h+=sec('No palco','''<p>Em dezembro de 2026, a marca ocupou a testeira, os telões e a boca de cena na Praça Maria Aragão.</p>''')
 h+=img('natal-equatorial/palco-fogos.jpg',2000,1333,'Fogos de artifício sobre o palco do festival durante o show de Geraldo Azevedo, com a testeira azul e amarela e estrelas luminosas')
 h+=grid([('natal-equatorial/palco-logo.jpg',2000,1124,'Banda tocando diante do telão azul com a nova marca, luas e flores amarelas'),('natal-equatorial/palco-flora.jpg',2000,1124,'Banda tocando diante do telão com flores em coral e amarelo sobre azul')])
