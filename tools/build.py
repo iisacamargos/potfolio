@@ -429,11 +429,6 @@ h+=colors('marca Festival de Natal',[
  dict(name='Laranja',hex='FF6100'),
  dict(name='Amarelo',hex='FECC07'),
  dict(name='Branco',hex='FFFFFF')],cols=4)
-h+=sec('Tipografia','''<p>A Packard New Style, de serifas arredondadas e ar artesanal, fica com os títulos grandes. A Sinhala MN marca números e datas, e a Times cuida das letras menores.</p>''')
-h+=types('marca Festival de Natal',[
- dict(family='Packard New Style',svg='packard',use='Títulos grandes',style='Serifa display',weights='Bold'),
- dict(family='Sinhala MN',svg='sinhala',use='Números e datas',style='Sem serifa com contraste',weights='Bold'),
- dict(family='Times',svg='times',use='Letras menores',style='Serifa clássica',weights='Bold')])
 h+=sec('Telões','''<p>No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. A mesma lógica vale para a noite inteira, das boas-vindas às chamadas de cada artista e ao encerramento.</p>''')
 h+=vid('natal-teloes-boas-vindas',1920,606,'Três telões na abertura: no centro, Sejam bem-vindos sobre uma estrela amarela; nas laterais, flores amarelas sobre azul',cls='media--teloes')
 h+=vid('natal-teloes',1920,606,'Os três telões do palco lado a lado: a animação das flores e luas atravessa os painéis laterais e o telão central, que termina na marca Festival de Natal 5 anos',cls='media--teloes')
