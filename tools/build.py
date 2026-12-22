@@ -406,7 +406,6 @@ h+=foot('be-brave','Be Brave Lab')
 open('projetos/zouti.html','w').write(h)
 
 # ============ NATAL EQUATORIAL ============
-from natal_type import GLYPHS
 n[0]=0
 h=head('festival-de-natal-equatorial','Festival de Natal Equatorial','Redesign da marca do Festival de Natal Equatorial para a edição especial de 5 anos, em São Luís do Maranhão: logo, identidade visual, telões e cenografia. Projeto de Isadora Camargo.','assets/img/natal-equatorial/capa.jpg',1459,768,'Tela do Festival de Natal: a marca de 5 anos numa estrela azul, entre luas e flores amarelas','redesign, identidade visual, festival, música, Natal, São Luís, motion, cenografia')
 h+=casehead('Festival de Natal<br>Equatorial','O redesign da marca de um festival de música gratuito em São Luís, feito para a edição especial de 5 anos.',
@@ -432,9 +431,6 @@ h+=colors('marca Festival de Natal',[
  dict(name='Amarelo',hex='FECC07'),
  dict(name='Branco',hex='FFFFFF')],cols=4)
 h+=sec('Tipografia','''<p>A Packard New Style, de serifas arredondadas e ar artesanal, fica com os títulos grandes. A Sinhala MN marca números e datas, e a Times cuida das letras menores.</p>''')
-h+='''
-    <div class="ty-tiles" aria-hidden="true">'''+''.join(f'<div style="--c:#{bg};--i:#{fg}">{GLYPHS[k]}</div>' for k,bg,fg in (('Na','0C18A8','FECC07'),('Si','E94539','FFFFFF'),('Ti','FECC07','0C18A8')))+'''</div>
-'''
 h+=types('marca Festival de Natal',[
  dict(family='Packard New Style',svg='packard',use='Títulos grandes',style='Serifa display',weights='Bold'),
  dict(family='Sinhala MN',svg='sinhala',use='Números e datas',style='Sem serifa com contraste',weights='Bold'),

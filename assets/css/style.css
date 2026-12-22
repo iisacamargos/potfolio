@@ -2090,27 +2090,6 @@ picture {
   height: auto;
 }
 
-/* Letras em curva sobre as cores da marca */
-.ty-tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(100vw, var(--bleed-max));
-  margin-left: calc(50% - min(50vw, var(--bleed-max) / 2));
-}
-
-.ty-tiles > div {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 1;
-  background: var(--c);
-  color: var(--i);
-}
-
-.ty-tiles svg {
-  height: 46%;
-}
-
 /* Três telões num vídeo só (sincronizados): o recorte deixa o fundo do site
    aparecer entre as telas, no lugar do preto do arquivo */
 .media--teloes {
