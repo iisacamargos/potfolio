@@ -417,7 +417,8 @@ h+='''
 '''
 h+=sec('Contexto','''<p>O Festival de Natal Equatorial acontece desde 2022 na Praça Maria Aragão, em São Luís, com shows gratuitos que reúnem artistas nacionais e maranhenses. Em 2026, nos dias 18 e 19 de dezembro, chegou à quinta edição.</p>
         <p>A marca já existia. A edição de 5 anos foi a ocasião para redesenhá-la e construir um universo visual em torno dela.</p>''')
-h+=sec('Redesign','''<p>A estrutura foi mantida: a estrela no pingo do i, o arco que separa as duas linhas e a composição empilhada. O desenho das letras mudou. "festival" ganhou peso, e "Natal" trocou os traços finos e o ornamento do N por uma serifa mais sólida, que se lê melhor de longe e em tamanho pequeno.</p>
+h+=sec('Redesign','''<p>O desafio do redesign era deixar a marca mais regional, com mais cara de festival e um logo mais legível, sem perder a identidade da patrocinadora, a Equatorial.</p>
+<p>A estrutura foi mantida: a estrela no pingo do i, o arco que separa as duas linhas e a composição empilhada. O desenho das letras mudou. "festival" ganhou peso, e "Natal" trocou os traços finos e o ornamento do N por uma serifa mais sólida, que se lê melhor de longe e em tamanho pequeno.</p>
         <p>Uma faixa com "5 anos" completa a assinatura comemorativa e pode sair quando a edição passar.</p>''')
 h+=sec('Identidade','''<p>O universo visual junta o Natal e a cidade: casarões e igreja em amarelo, flores, luas, sóis e estrelas de oito pontas. A faixa de sóis e estrelas funciona como moldura, e uma textura granulada cobre as cores chapadas.</p>
         <p>O azul é a base. Amarelo, vermelho e laranja entram como luz.</p>''')
@@ -450,12 +451,6 @@ h+=sec('Cenografia','''<p>Fora da tela, os mesmos elementos viram volume. As est
 h+=img('natal-equatorial/cenografia-1.jpg',1920,1080,'Projeto 3D da cenografia: painel instagramável com casarões, estrelas luminosas e o medalhão da marca, entre muros de cartazes')
 h+=grid([('natal-equatorial/cenografia-2.jpg',1920,1080,'Projeto 3D da cenografia: detalhe do painel com azulejos de flores, luas e estrelas atrás dos casarões'),('natal-equatorial/cenografia-3.jpg',1920,1080,'Projeto 3D da cenografia: pórtico com arabescos dourados, cordão de luzes e casarões recortados em camadas')])
 h+=img('natal-equatorial/copo.png',605,786,'Copo amarelo do festival com a marca em azul, casarões na base e recortes dos cartazes').replace('media media--bleed','media media--cut')
-h+=sec('Bastidores','''<p>A identidade também chegou aos bastidores. As placas dos camarins usam uma só estrutura, e o nome de cada atração se ajusta à largura da faixa.</p>''')
-h+='''
-    <figure class="media troca" role="img" aria-label="Placas de camarim que se alternam no mesmo lugar: Gilsons, Roberta Sá, Samba de Mina, Geraldo Azevedo, Raíz Tribal e Banda do Professor">'''+''.join(f'''
-      <div style="--i:{i}">{picture(f'natal-equatorial/camarim-{k}.jpg',1600,1130,'',' loading="lazy"')}</div>''' for i,k in enumerate(('gilsons','roberta-sa','samba-de-mina','geraldo-azevedo','raiz-tribal','banda-do-professor')))+'''
-    </figure>
-'''
 h+=sec('Redes','''<p>Nas redes, a identidade apresenta a história do festival. Um Reels relembra quem já subiu ao palco, e cada ano ganha a sua combinação de estrela, lua e flores.</p>''')
 h+=vid('natal-reels',720,1280,'Trecho do Reels Quem já subiu nesse palco: a abertura com a marca e os artistas de 2023, Seu Jorge, Vitor Kley e Maria Gadú',band='transparent')
 h+=sec('No palco','''<p>Em dezembro de 2026, a marca ocupou a testeira, os telões e a boca de cena na Praça Maria Aragão.</p>''')

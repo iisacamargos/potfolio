@@ -549,9 +549,6 @@ EN = {
 'No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. A mesma lógica vale para a noite inteira, das boas-vindas às chamadas de cada artista e ao encerramento.': 'On stage, the identity moves across three screens: a main one and a vertical panel on each side. The animation was designed for the set, with flowers, moons and bands of stars passing from one screen to the next. In the center, it ends on the logo. On the sides, on a Christmas tree over the townhouses. The same logic runs through the whole night, from the welcome to the announcements for each artist and the closing.',
 
 'Nas redes, a identidade apresenta a história do festival. Um Reels relembra quem já subiu ao palco, e cada ano ganha a sua combinação de estrela, lua e flores.': "On social media, the identity tells the festival's story. A Reel looks back at who has played on its stage, and each year gets its own mix of star, moon and flowers.",
-'Bastidores': 'Backstage',
-'A identidade também chegou aos bastidores. As placas dos camarins usam uma só estrutura, e o nome de cada atração se ajusta à largura da faixa.': "The identity also reached the backstage. The dressing room signs share a single structure, and each act's name adjusts to the width of the band.",
-'Placas de camarim que se alternam no mesmo lugar: Gilsons, Roberta Sá, Samba de Mina, Geraldo Azevedo, Raíz Tribal e Banda do Professor': 'Dressing room signs alternating in the same spot: Gilsons, Roberta Sá, Samba de Mina, Geraldo Azevedo, Raíz Tribal and Banda do Professor',
 
 'Três telões na abertura: no centro, Sejam bem-vindos sobre uma estrela amarela; nas laterais, flores amarelas sobre azul': 'Three screens at the opening: in the center, Sejam bem-vindos (welcome) on a yellow star; on the sides, yellow flowers on blue',
 'Três telões na chamada A seguir no palco, Gilsons: imagens da banda, a faixa de sóis e estrelas e o nome em vermelho': 'Three screens announcing Gilsons as next on stage: footage of the band, the band of suns and stars and the name in red',
@@ -582,6 +579,8 @@ EN = {
 'Laranja': 'Orange',
 'Amarelo': 'Yellow',
 'Vermelho': 'Red',
+
+'O desafio do redesign era deixar a marca mais regional, com mais cara de festival e um logo mais legível, sem perder a identidade da patrocinadora, a Equatorial.': 'The challenge of the redesign was to make the brand more regional, with more of a festival feel and a more legible logo, without losing the identity of the sponsor, Equatorial.',
 
 # ---------- idioma ----------
 "Idioma": "Language",

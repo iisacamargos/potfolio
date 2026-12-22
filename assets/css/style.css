@@ -2099,46 +2099,15 @@ picture {
   margin-top: min(1.65vw, 28px);
 }
 
-/* Peças que trocam no mesmo lugar: a primeira fica de base e as outras
-   entram por cima, uma de cada vez, em corte seco */
-.troca {
-  position: relative;
-}
-
-.troca img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.troca > div + div {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  animation: troca 7.2s step-end infinite;
-  animation-delay: calc(var(--i) * 1.2s);
-}
-
-@keyframes troca {
-  0% {
-    opacity: 1;
-  }
-
-  16.667%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .troca > div + div {
-    animation: none;
-  }
-}
-
 /* Ficha do time no fim do case */
+/* o quadro encosta no fim da linha da seção */
+.section-body:has(> .time) {
+  max-width: none;
+}
+
 .time {
-  margin: 0;
+  max-width: 560px;
+  margin: 0 0 0 auto;
 }
 
 .time div {
@@ -2159,6 +2128,7 @@ picture {
 
 .time dd {
   margin: 0;
+  text-align: right;
 }
 
 /* Vídeo com controles: a barra fica embaixo, sem cobrir a imagem */
