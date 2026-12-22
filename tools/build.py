@@ -295,7 +295,7 @@ h+=sec('Ouça e assista','''<p>As sessões estão nas plataformas de música e n
           </div>
         </div>''',cls='section-body')
 h+=sec('No ecossistema','<p>O NT Sessions é um projeto da <a class="link" href="novo-traco.html">Novo Traço</a> com a <a class="link" href="orquestra-novo-traco.html">Orquestra Novo Traço</a>. Herda as cores, a Univers e o traço feito à mão do sistema, e os coloca a serviço de um encontro: o erudito e a rua no mesmo palco.</p>')
-h+=foot('anju-mace','ANJU MACE')
+h+=foot('festival-de-natal-equatorial','Festival de Natal Equatorial')
 open('projetos/nt-sessions.html','w').write(h)
 
 # ============ LATINJAZZ ============
@@ -381,7 +381,7 @@ h+=sec('Resultado','''<div class="results">
           <div><span class="result-num">R$ 30 mi</span><span class="caps">faturamento do lançamento</span></div>
         </div>
         <div class="prose"><p>A marca e o sistema visual sustentaram um lançamento que faturou R$ 30 milhões, com um time interno de três pessoas e designers freelancers sob a minha liderança.</p></div>''',cls='section-body')
-h+=foot('festival-de-natal-equatorial','Festival de Natal Equatorial')
+h+=foot('novo-traco','Novo Traço')
 open('projetos/funnel-builder.html','w').write(h)
 
 # ============ ZOUTI ============
@@ -471,7 +471,7 @@ h+=sec('Time','''<dl class="time">
           <div><dt>Edição de vídeo</dt><dd>Mose</dd></div>
           <div><dt>Design</dt><dd>Felipe Foster<br>Fernando Torres</dd></div>
         </dl>''')
-h+=foot('novo-traco','Novo Traço')
+h+=foot('anju-mace','ANJU MACE')
 open('projetos/festival-de-natal-equatorial.html','w').write(h)
 
 # versão em inglês + seletor de idioma
