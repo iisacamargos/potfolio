@@ -432,6 +432,12 @@ h+=sec('Redesign','''<p>O desafio do redesign era deixar a marca mais regional, 
 h+=sec('Identidade','''<p>A regionalidade veio da arquitetura. O Maranhão tem uma herança colonial muito forte, com casarões cobertos de azulejos portugueses, e foi daí que a identidade partiu.</p>
         <p>O azul continuou bem forte, porque é o tom da Equatorial. Amarelo, vermelho e laranja entram como luz.</p>
         <p>Ornamentos, arabescos, flores locais e texturas dão a cara de festival, ao lado de luas, sóis e estrelas de oito pontas.</p>''')
+h+=sec('Comercial','''<p>Na divulgação, a identidade virou um comercial de 30 segundos. A estrela da marca recorta as imagens de cada artista, e as janelas dos casarões apresentam as outras atrações, até a chamada com data e local.</p>''')
+h+=vid('natal-comercial',1920,1080,'Comercial do Festival de Natal: público e palco à noite, a marca sobre os casarões, os artistas recortados por estrelas coloridas e a chamada para 18 e 19 de dezembro na Praça Maria Aragão',cls='media--player').replace('</video>','</video>'+player(30))
+h+=sec('Telões','''<p>No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. A mesma lógica vale para a noite inteira, das chamadas de cada artista ao encerramento.</p>''')
+h+=vid('natal-teloes',1920,606,'Os três telões do palco lado a lado: a animação das flores e luas atravessa os painéis laterais e o telão central, que termina na marca Festival de Natal 5 anos',cls='media--teloes')
+h+=vid('natal-teloes-gilsons',1920,606,'Três telões na chamada A seguir no palco, Gilsons: imagens da banda, a faixa de sóis e estrelas e o nome em vermelho',cls='media--teloes')
+h+=vid('natal-teloes-encerramento',1920,606,'Três telões no encerramento: no centro, Feliz Natal, até o ano que vem; nas laterais, flores e luas',cls='media--teloes')
 h+=colors('marca Festival de Natal',[
  dict(name='Azul Royal',hex='0C18A8',cmyk='100 89 16 2'),
  dict(name='Azul Noite',hex='171472',cmyk='100 94 29 29'),
@@ -441,12 +447,6 @@ h+=colors('marca Festival de Natal',[
  dict(name='Laranja',hex='E5732A',cmyk='5 66 96 0'),
  dict(name='Amarelo',hex='FECC07',cmyk='0 21 96 0'),
  dict(name='Vermelho',hex='E94539',cmyk='0 87 83 0')],note='HEX · RGB · CMYK',cols=4)
-h+=sec('Comercial','''<p>Na divulgação, a identidade virou um comercial de 30 segundos. A estrela da marca recorta as imagens de cada artista, e as janelas dos casarões apresentam as outras atrações, até a chamada com data e local.</p>''')
-h+=vid('natal-comercial',1920,1080,'Comercial do Festival de Natal: público e palco à noite, a marca sobre os casarões, os artistas recortados por estrelas coloridas e a chamada para 18 e 19 de dezembro na Praça Maria Aragão',cls='media--player').replace('</video>','</video>'+player(30))
-h+=sec('Telões','''<p>No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. A mesma lógica vale para a noite inteira, das chamadas de cada artista ao encerramento.</p>''')
-h+=vid('natal-teloes',1920,606,'Os três telões do palco lado a lado: a animação das flores e luas atravessa os painéis laterais e o telão central, que termina na marca Festival de Natal 5 anos',cls='media--teloes')
-h+=vid('natal-teloes-gilsons',1920,606,'Três telões na chamada A seguir no palco, Gilsons: imagens da banda, a faixa de sóis e estrelas e o nome em vermelho',cls='media--teloes')
-h+=vid('natal-teloes-encerramento',1920,606,'Três telões no encerramento: no centro, Feliz Natal, até o ano que vem; nas laterais, flores e luas',cls='media--teloes')
 h+=sec('Cenografia','''<p>Fora da tela, os mesmos elementos viram volume. As estrelas se acendem, as flores sobem pelas laterais e o casario vira cenário para fotos, ao lado de painéis com versos dos artistas.</p>''')
 h+=img('natal-equatorial/cenografia-1.jpg',1920,1080,'Projeto 3D da cenografia: painel instagramável com casarões, estrelas luminosas e o medalhão da marca, entre muros de cartazes')
 h+=grid([('natal-equatorial/cenografia-2.jpg',1920,1080,'Projeto 3D da cenografia: detalhe do painel com azulejos de flores, luas e estrelas atrás dos casarões'),('natal-equatorial/cenografia-3.jpg',1920,1080,'Projeto 3D da cenografia: pórtico com arabescos dourados, cordão de luzes e casarões recortados em camadas')])
