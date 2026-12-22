@@ -441,9 +441,13 @@ h+=sec('Cenografia','''<p>Fora da tela, os mesmos elementos viram volume. As est
 h+=img('natal-equatorial/cenografia-1.jpg',1920,1080,'Projeto 3D da cenografia: painel instagramável com casarões, estrelas luminosas e o medalhão da marca, entre muros de cartazes')
 h+=grid([('natal-equatorial/cenografia-2.jpg',1920,1080,'Projeto 3D da cenografia: detalhe do painel com azulejos de flores, luas e estrelas atrás dos casarões'),('natal-equatorial/cenografia-3.jpg',1920,1080,'Projeto 3D da cenografia: pórtico com arabescos dourados, cordão de luzes e casarões recortados em camadas')])
 h+=img('natal-equatorial/copo.png',605,786,'Copo amarelo do festival com a marca em azul, casarões na base e recortes dos cartazes').replace('media media--bleed','media media--cut')
-h+=sec('Redes','''<p>Nas redes, cada atração ganha a sua combinação de cores dentro da mesma moldura de sóis e estrelas, com nome, data e marca sempre no mesmo lugar.</p>
-        <p>Um Reels relembra quem já subiu ao palco, e cada ano ganha a sua combinação de estrela, lua e flores.</p>''')
-h+=grid([('natal-equatorial/atracao-gilsons.jpg',1032,1916,'Arte vertical da atração Gilsons, 18/12: foto da banda, faixa laranja com o nome e a marca do festival em azul sobre amarelo'),('natal-equatorial/atracao-roberta-sa.jpg',1032,1916,'Arte vertical da atração Roberta Sá, 18/12: foto da cantora, faixa coral com o nome e a marca do festival em branco sobre azul')]).replace('media-grid"','media-grid media-grid--artes"')
+h+=sec('Bastidores','''<p>A identidade também chegou aos bastidores. As placas dos camarins usam uma só estrutura, e o nome de cada atração se ajusta à largura da faixa.</p>''')
+h+='''
+    <figure class="media troca" role="img" aria-label="Placas de camarim que se alternam no mesmo lugar: Gilsons, Roberta Sá, Samba de Mina, Geraldo Azevedo, Raíz Tribal e Banda do Professor">'''+''.join(f'''
+      <div style="--i:{i}">{picture(f'natal-equatorial/camarim-{k}.jpg',1600,1130,'',' loading="lazy"')}</div>''' for i,k in enumerate(('gilsons','roberta-sa','samba-de-mina','geraldo-azevedo','raiz-tribal','banda-do-professor')))+'''
+    </figure>
+'''
+h+=sec('Redes','''<p>Nas redes, a identidade apresenta a história do festival. Um Reels relembra quem já subiu ao palco, e cada ano ganha a sua combinação de estrela, lua e flores.</p>''')
 h+=vid('natal-reels',720,1280,'Trecho do Reels Quem já subiu nesse palco: a abertura com a marca e os artistas de 2023, Seu Jorge, Vitor Kley e Maria Gadú',band='transparent')
 h+=sec('No palco','''<p>Em dezembro de 2026, a marca ocupou a testeira, os telões e a boca de cena na Praça Maria Aragão.</p>''')
 h+=img('natal-equatorial/palco-fogos.jpg',2000,1333,'Fogos de artifício sobre o palco do festival durante o show de Geraldo Azevedo, com a testeira azul e amarela e estrelas luminosas')
