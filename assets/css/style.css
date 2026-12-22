@@ -2099,15 +2099,14 @@ picture {
   margin-top: min(1.65vw, 28px);
 }
 
-/* Ficha do time no fim do case */
-/* o quadro encosta no fim da linha da seção */
-.section-body:has(> .time) {
+/* O texto das seções vai até o fim da linha, em todos os cases */
+.section-body.prose {
   max-width: none;
 }
 
+/* Ficha do time no fim do case */
 .time {
-  max-width: 560px;
-  margin: 0 0 0 auto;
+  margin: 0;
 }
 
 .time div {
