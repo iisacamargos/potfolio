@@ -431,9 +431,7 @@ h+=colors('marca Festival de Natal',[
  dict(name='Ouro',hex='E8A82B',cmyk='8 38 95 1'),
  dict(name='Laranja',hex='E5732A',cmyk='5 66 96 0'),
  dict(name='Amarelo',hex='FECC07',cmyk='0 21 96 0'),
- dict(name='Vermelho',hex='E94539',cmyk='0 87 83 0'),
- dict(name='Céu Noturno',hex='282568',cmyk='100 97 32 22'),
- dict(name='Preto',hex='000000',cmyk='0 0 0 100')],note='HEX · RGB · CMYK',cols=5)
+ dict(name='Vermelho',hex='E94539',cmyk='0 87 83 0')],note='HEX · RGB · CMYK',cols=4)
 h+=sec('Comercial','''<p>Na divulgação, a identidade virou um comercial de 30 segundos. A estrela da marca recorta as imagens de cada artista, e as janelas dos casarões apresentam as outras atrações, até a chamada com data e local.</p>''')
 h+=vid('natal-comercial',1920,1080,'Comercial do Festival de Natal: público e palco à noite, a marca sobre os casarões, os artistas recortados por estrelas coloridas e a chamada para 18 e 19 de dezembro na Praça Maria Aragão',cls='media--player').replace('</video>','''</video>
       <div class="player" role="group" aria-label="Controles do vídeo">
