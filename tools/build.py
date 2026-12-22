@@ -442,7 +442,6 @@ h+=vid('natal-comercial',1920,1080,'Comercial do Festival de Natal: público e p
         <button class="player-full" type="button">Tela cheia</button>
       </div>''')
 h+=sec('Telões','''<p>No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. A mesma lógica vale para a noite inteira, das boas-vindas às chamadas de cada artista e ao encerramento.</p>''')
-h+=vid('natal-teloes-boas-vindas',1920,606,'Três telões na abertura: no centro, Sejam bem-vindos sobre uma estrela amarela; nas laterais, flores amarelas sobre azul',cls='media--teloes')
 h+=vid('natal-teloes',1920,606,'Os três telões do palco lado a lado: a animação das flores e luas atravessa os painéis laterais e o telão central, que termina na marca Festival de Natal 5 anos',cls='media--teloes')
 h+=vid('natal-teloes-gilsons',1920,606,'Três telões na chamada A seguir no palco, Gilsons: imagens da banda, a faixa de sóis e estrelas e o nome em vermelho',cls='media--teloes')
 h+=vid('natal-teloes-encerramento',1920,606,'Três telões no encerramento: no centro, Feliz Natal, até o ano que vem; nas laterais, flores e luas',cls='media--teloes')

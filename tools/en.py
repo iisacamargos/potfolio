@@ -548,7 +548,6 @@ EN = {
 
 'Nas redes, a identidade apresenta a história do festival. Um Reels relembra quem já subiu ao palco, e cada ano ganha a sua combinação de estrela, lua e flores.': "On social media, the identity tells the festival's story. A Reel looks back at who has played on its stage, and each year gets its own mix of star, moon and flowers.",
 
-'Três telões na abertura: no centro, Sejam bem-vindos sobre uma estrela amarela; nas laterais, flores amarelas sobre azul': 'Three screens at the opening: in the center, Sejam bem-vindos (welcome) on a yellow star; on the sides, yellow flowers on blue',
 'Três telões na chamada A seguir no palco, Gilsons: imagens da banda, a faixa de sóis e estrelas e o nome em vermelho': 'Three screens announcing Gilsons as next on stage: footage of the band, the band of suns and stars and the name in red',
 'Três telões no encerramento: no centro, Feliz Natal, até o ano que vem; nas laterais, flores e luas': 'Three screens at the closing: in the center, Feliz Natal, até o ano que vem (Merry Christmas, see you next year); on the sides, flowers and moons',
 
