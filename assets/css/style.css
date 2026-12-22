@@ -2098,3 +2098,15 @@ picture {
 .media--teloes + .media {
   margin-top: min(1.65vw, 28px);
 }
+
+/* Artes verticais lado a lado, sobre o fundo do site */
+.media-grid--artes {
+  grid-template-columns: repeat(2, minmax(0, 460px));
+  justify-content: center;
+  gap: clamp(12px, 2.4vw, 40px);
+  padding: 0 var(--gutter);
+}
+
+.media-grid--artes + .media {
+  margin-top: clamp(48px, 7vw, 112px);
+}
