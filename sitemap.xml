@@ -100,4 +100,14 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://isadoracamargo.com.br/projetos/zouti.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://isadoracamargo.com.br/en/projects/zouti.html"/>
   </url>
+  <url>
+    <loc>https://isadoracamargo.com.br/projetos/festival-de-natal-equatorial.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://isadoracamargo.com.br/projetos/festival-de-natal-equatorial.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://isadoracamargo.com.br/en/projects/festival-de-natal-equatorial.html"/>
+  </url>
+  <url>
+    <loc>https://isadoracamargo.com.br/en/projects/festival-de-natal-equatorial.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://isadoracamargo.com.br/projetos/festival-de-natal-equatorial.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://isadoracamargo.com.br/en/projects/festival-de-natal-equatorial.html"/>
+  </url>
 </urlset>
