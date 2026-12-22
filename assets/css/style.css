@@ -2240,23 +2240,43 @@ picture {
   }
 }
 
-/* Vídeos verticais com controles, um ou mais lado a lado, no meio da página */
+/* Redes: uma arte de cada lado e o vídeo no meio, todos com a mesma altura.
+   As colunas seguem a proporção das peças: artes 1080x2003, vídeo 1080x1920 */
 .reels {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 32px 24px;
-  margin-bottom: 72px;
+  /* largura do vídeo que cabe na tela junto com os controles */
+  --reel: max(280px, calc((100svh - 240px) * 9 / 16));
+  display: grid;
+  grid-template-columns: 0.9586fr 1fr 0.9586fr;
+  gap: 24px;
+  align-items: start;
+  max-width: calc(var(--reel) * 2.9172 + 48px);
+  margin: 0 auto 72px;
 }
 
 .reels .media {
-  /* vídeo e controles cabem juntos na tela */
-  width: min(100%, max(280px, calc((100svh - 240px) * 9 / 16)));
   margin: 0;
 }
 
-.reels .media video {
+.reels .media video,
+.reels .media img {
+  display: block;
   width: 100%;
+  height: auto;
+}
+
+/* no celular, o vídeo vem primeiro e as artes ficam lado a lado embaixo */
+@media (max-width: 700px) {
+  .reels {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 12px;
+  }
+
+  .reels .media--player {
+    order: -1;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, var(--reel));
+  }
 }
 
 .reels .player {

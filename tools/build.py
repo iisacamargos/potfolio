@@ -451,10 +451,12 @@ h+=sec('Cenografia','''<p>Fora da tela, os mesmos elementos viram volume. As est
 h+=img('natal-equatorial/cenografia-1.jpg',1920,1080,'Projeto 3D da cenografia: painel instagramável com casarões, estrelas luminosas e o medalhão da marca, entre muros de cartazes')
 h+=grid([('natal-equatorial/cenografia-2.jpg',1920,1080,'Projeto 3D da cenografia: detalhe do painel com azulejos de flores, luas e estrelas atrás dos casarões'),('natal-equatorial/cenografia-3.jpg',1920,1080,'Projeto 3D da cenografia: pórtico com arabescos dourados, cordão de luzes e casarões recortados em camadas')])
 h+=img('natal-equatorial/copo.png',605,786,'Copo amarelo do festival com a marca em azul, casarões na base e recortes dos cartazes').replace('media media--bleed','media media--cut')
-h+=sec('Redes','''<p>Nas redes, a identidade apresenta a história do festival. Um Reels relembra quem já subiu ao palco, e cada ano ganha a sua combinação de estrela, lua e flores.</p>
+h+=sec('Redes','''<p>Nas redes, a identidade apresenta a história do festival. Um Reels relembra quem já subiu ao palco, e cada ano ganha a sua combinação de estrela, lua e flores. As artes de divulgação apresentam cada atração na moldura de sóis e estrelas.</p>
         <p><a class="link" href="https://www.instagram.com/festnatalslz/" target="_blank" rel="noopener">Ver o perfil @festnatalslz no Instagram</a></p>''')
 h+='''
-    <div class="reels">'''+vid('natal-reels',720,1280,'Reels Quem já subiu nesse palco: a marca, os anos do festival e os artistas de cada edição',bleed=False,cls='media--player').replace('</video>','</video>'+player(76))+'''    </div>
+    <div class="reels">
+      <figure class="media">'''+picture('natal-equatorial/redes-gilsons.jpg',1080,2003,'Arte de divulgação dos Gilsons: foto do trio em moldura azul de sóis e estrelas, faixa laranja com o nome, a data 18/12 e a marca do festival em azul sobre amarelo',' loading="lazy"')+'''</figure>'''+vid('natal-reels',720,1280,'Reels Quem já subiu nesse palco: a marca, os anos do festival e os artistas de cada edição',bleed=False,cls='media--player').replace('</video>','</video>'+player(76))+'''      <figure class="media">'''+picture('natal-equatorial/redes-roberta-sa.jpg',1080,2003,'Arte de divulgação de Roberta Sá: retrato em moldura azul de sóis e estrelas, faixa coral com o nome, a data 18/12 e a marca do festival em branco sobre azul',' loading="lazy"')+'''</figure>
+    </div>
 '''
 h+=sec('No palco','''<p>Em dezembro de 2026, a marca ocupou a testeira, os telões e a boca de cena na Praça Maria Aragão.</p>''')
 h+=img('natal-equatorial/palco-fogos.jpg',2000,1333,'Fogos de artifício sobre o palco do festival durante o show de Geraldo Azevedo, com a testeira azul e amarela e estrelas luminosas')
