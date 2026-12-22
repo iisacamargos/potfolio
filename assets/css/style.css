@@ -2161,33 +2161,111 @@ picture {
   margin: 0;
 }
 
-/* Vídeo com áudio: toca mudo e o botão liga o som */
-.media--som {
-  position: relative;
-}
-
-.som {
-  position: absolute;
-  right: clamp(12px, 2vw, 28px);
-  bottom: clamp(12px, 2vw, 28px);
-  padding: 10px 16px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--ink);
-  font: inherit;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+/* Vídeo com controles: a barra fica embaixo, sem cobrir a imagem */
+.media--player video {
+  /* vídeo e barra cabem juntos na tela */
+  width: min(100%, calc((100svh - 210px) * 16 / 9));
+  height: auto;
+  margin: 0 auto;
   cursor: pointer;
 }
 
-.som:hover {
-  background: var(--ink);
-  color: var(--bg);
+.player {
+  display: flex;
+  align-items: center;
+  gap: 12px clamp(14px, 2vw, 28px);
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 14px var(--gutter);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-.som[aria-pressed="false"] span:last-child,
-.som[aria-pressed="true"] span:first-child {
+.player button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.player button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.player-play {
+  min-width: 7ch;
+}
+
+.player-sound {
+  min-width: 14ch;
+}
+
+.player-time {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.player-play span:last-child,
+.player-sound span:last-child,
+.is-playing .player-play span:first-child,
+.is-loud .player-sound span:first-child {
   display: none;
+}
+
+.is-playing .player-play span:last-child,
+.is-loud .player-sound span:last-child {
+  display: inline;
+}
+
+.player-seek {
+  --p: 0%;
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  background: linear-gradient(var(--ink), var(--ink)) 0 50% / var(--p) 2px no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 50% / 100% 2px no-repeat;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.player-seek::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  -webkit-appearance: none;
+}
+
+.player-seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .player {
+    flex-wrap: wrap;
+  }
+
+  .player-seek {
+    order: -1;
+    flex: 1 0 100%;
+  }
+
+  .player-full {
+    margin-left: auto;
+  }
 }

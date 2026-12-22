@@ -430,8 +430,14 @@ h+=colors('marca Festival de Natal',[
  dict(name='Amarelo',hex='FECC07'),
  dict(name='Branco',hex='FFFFFF')],cols=4)
 h+=sec('Comercial','''<p>Na divulgação, a identidade virou um comercial de 30 segundos. A estrela da marca recorta as imagens de cada artista, e as janelas dos casarões apresentam as outras atrações, até a chamada com data e local.</p>''')
-h+=vid('natal-comercial',1920,1080,'Comercial do Festival de Natal: público e palco à noite, a marca sobre os casarões, os artistas recortados por estrelas coloridas e a chamada para 18 e 19 de dezembro na Praça Maria Aragão',cls='media--som').replace('</video>','''</video>
-      <button class="som" type="button" aria-pressed="false"><span>Ativar som</span><span>Desativar som</span></button>''')
+h+=vid('natal-comercial',1920,1080,'Comercial do Festival de Natal: público e palco à noite, a marca sobre os casarões, os artistas recortados por estrelas coloridas e a chamada para 18 e 19 de dezembro na Praça Maria Aragão',cls='media--player').replace('</video>','''</video>
+      <div class="player" role="group" aria-label="Controles do vídeo">
+        <button class="player-play" type="button"><span>Tocar</span><span>Pausar</span></button>
+        <input class="player-seek" type="range" min="0" max="30" step="0.1" value="0" aria-label="Posição no vídeo">
+        <span class="player-time">0:00 / 0:30</span>
+        <button class="player-sound" type="button"><span>Ativar som</span><span>Desativar som</span></button>
+        <button class="player-full" type="button">Tela cheia</button>
+      </div>''')
 h+=sec('Telões','''<p>No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. A mesma lógica vale para a noite inteira, das boas-vindas às chamadas de cada artista e ao encerramento.</p>''')
 h+=vid('natal-teloes-boas-vindas',1920,606,'Três telões na abertura: no centro, Sejam bem-vindos sobre uma estrela amarela; nas laterais, flores amarelas sobre azul',cls='media--teloes')
 h+=vid('natal-teloes',1920,606,'Os três telões do palco lado a lado: a animação das flores e luas atravessa os painéis laterais e o telão central, que termina na marca Festival de Natal 5 anos',cls='media--teloes')

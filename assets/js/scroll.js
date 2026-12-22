@@ -36,6 +36,7 @@
   const io = new IntersectionObserver((entries) => {
     entries.forEach(({ target, isIntersecting }) => {
       if (isIntersecting) {
+        if (target.dataset.stopped) return; // pausado por quem assiste
         target.play().catch(() => {});
       } else {
         target.pause();
@@ -152,16 +153,57 @@
   });
 })();
 
-/* Vídeo com áudio: começa mudo; ao ligar o som, volta para o início. */
+/* Vídeo com controles: tocar, pausar, avançar, voltar, som e tela cheia. */
 (() => {
-  document.querySelectorAll(".media--som").forEach((fig) => {
+  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  document.querySelectorAll(".media--player").forEach((fig) => {
     const video = fig.querySelector("video");
-    const button = fig.querySelector(".som");
-    button.addEventListener("click", () => {
-      video.muted = !video.muted;
-      button.setAttribute("aria-pressed", String(!video.muted));
-      if (!video.muted) video.currentTime = 0;
-      video.play().catch(() => {});
+    const seek = fig.querySelector(".player-seek");
+    const time = fig.querySelector(".player-time");
+    let dragging = false;
+
+    const total = () => video.duration || Number(seek.max);
+    const paint = (at) => {
+      seek.style.setProperty("--p", `${(at / total()) * 100}%`);
+      seek.setAttribute("aria-valuetext", clock(at));
+      time.textContent = `${clock(at)} / ${clock(Math.round(total()))}`;
+    };
+    const toggle = () => {
+      if (video.paused) {
+        delete video.dataset.stopped;
+        video.play().catch(() => {});
+      } else {
+        video.dataset.stopped = "1";
+        video.pause();
+      }
+    };
+
+    fig.querySelector(".player-play").addEventListener("click", toggle);
+    video.addEventListener("click", toggle);
+    video.addEventListener("play", () => fig.classList.add("is-playing"));
+    video.addEventListener("pause", () => fig.classList.remove("is-playing"));
+    video.addEventListener("volumechange", () => fig.classList.toggle("is-loud", !video.muted));
+    video.addEventListener("loadedmetadata", () => { seek.max = video.duration; });
+    video.addEventListener("timeupdate", () => {
+      if (dragging) return;
+      seek.value = video.currentTime;
+      paint(video.currentTime);
+    });
+
+    seek.addEventListener("input", () => {
+      dragging = true;
+      video.currentTime = Number(seek.value);
+      paint(Number(seek.value));
+    });
+    seek.addEventListener("change", () => { dragging = false; });
+
+    fig.querySelector(".player-sound").addEventListener("click", () => { video.muted = !video.muted; });
+
+    const full = fig.querySelector(".player-full");
+    if (!video.requestFullscreen && !video.webkitEnterFullscreen) full.hidden = true;
+    full.addEventListener("click", () => {
+      if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+      else video.webkitEnterFullscreen();
     });
   });
 })();

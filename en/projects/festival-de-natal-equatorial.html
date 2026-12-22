@@ -192,12 +192,18 @@
       </div>
     </section>
 
-    <figure class="media media--bleed media--som">
+    <figure class="media media--bleed media--player">
       <video class="autoplay" width="1920" height="1080" muted loop playsinline preload="none" poster="../../assets/video/natal-comercial.jpg" aria-label="Festival de Natal commercial: crowd and stage at night, the logo above the townhouses, the artists framed by colorful stars and the call for December 18 and 19 at Praça Maria Aragão">
         <source src="../../assets/video/natal-comercial.webm" type="video/webm">
         <source src="../../assets/video/natal-comercial.mp4" type="video/mp4">
       </video>
-      <button class="som" type="button" aria-pressed="false"><span>Sound on</span><span>Sound off</span></button>
+      <div class="player" role="group" aria-label="Video controls">
+        <button class="player-play" type="button"><span>Play</span><span>Pause</span></button>
+        <input class="player-seek" type="range" min="0" max="30" step="0.1" value="0" aria-label="Position in the video">
+        <span class="player-time">0:00 / 0:30</span>
+        <button class="player-sound" type="button"><span>Sound on</span><span>Sound off</span></button>
+        <button class="player-full" type="button">Full screen</button>
+      </div>
     </figure>
 
     <section class="section section-grid">

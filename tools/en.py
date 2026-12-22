@@ -566,6 +566,12 @@ EN = {
 'Curadoria artística': 'Artistic curation',
 'Edição de vídeo': 'Video editing',
 
+'Controles do vídeo': 'Video controls',
+'Tocar': 'Play',
+'Pausar': 'Pause',
+'Posição no vídeo': 'Position in the video',
+'Tela cheia': 'Full screen',
+
 # ---------- idioma ----------
 "Idioma": "Language",
 "Idioma: Português (Brasil)": "Language: English",

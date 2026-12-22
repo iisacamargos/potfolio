@@ -191,12 +191,18 @@
       </div>
     </section>
 
-    <figure class="media media--bleed media--som">
+    <figure class="media media--bleed media--player">
       <video class="autoplay" width="1920" height="1080" muted loop playsinline preload="none" poster="../assets/video/natal-comercial.jpg" aria-label="Comercial do Festival de Natal: público e palco à noite, a marca sobre os casarões, os artistas recortados por estrelas coloridas e a chamada para 18 e 19 de dezembro na Praça Maria Aragão">
         <source src="../assets/video/natal-comercial.webm" type="video/webm">
         <source src="../assets/video/natal-comercial.mp4" type="video/mp4">
       </video>
-      <button class="som" type="button" aria-pressed="false"><span>Ativar som</span><span>Desativar som</span></button>
+      <div class="player" role="group" aria-label="Controles do vídeo">
+        <button class="player-play" type="button"><span>Tocar</span><span>Pausar</span></button>
+        <input class="player-seek" type="range" min="0" max="30" step="0.1" value="0" aria-label="Posição no vídeo">
+        <span class="player-time">0:00 / 0:30</span>
+        <button class="player-sound" type="button"><span>Ativar som</span><span>Desativar som</span></button>
+        <button class="player-full" type="button">Tela cheia</button>
+      </div>
     </figure>
 
     <section class="section section-grid">
