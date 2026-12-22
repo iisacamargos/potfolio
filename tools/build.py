@@ -128,14 +128,25 @@ def vid(name,w,h,label,bleed=True,band=None,cls=''):
     if cls: c+=' '+cls
     st=''
     if band: c+=' media--band'; st=f' style="--band:{band}"'
+    # versão leve para celular, quando existe assets/video/<nome>-m.mp4
+    mob=f'        <source media="(max-width: 700px)" src="../assets/video/{name}-m.mp4" type="video/mp4">\n' if os.path.exists(f'assets/video/{name}-m.mp4') else ''
     return f'''
     <figure class="{c}"{st}>
       <video class="autoplay" width="{w}" height="{h}" muted loop playsinline preload="none" poster="../assets/video/{name}.jpg" aria-label="{label}">
-        <source src="../assets/video/{name}.webm" type="video/webm">
+{mob}        <source src="../assets/video/{name}.webm" type="video/webm">
         <source src="../assets/video/{name}.mp4" type="video/mp4">
       </video>
     </figure>
 '''
+def player(s):
+    return f'''
+      <div class="player" role="group" aria-label="Controles do vídeo">
+        <button class="player-play" type="button"><span>Tocar</span><span>Pausar</span></button>
+        <input class="player-seek" type="range" min="0" max="{s}" step="0.1" value="0" aria-label="Posição no vídeo">
+        <span class="player-time">0:00 / {s//60}:{s%60:02d}</span>
+        <button class="player-sound" type="button"><span>Ativar som</span><span>Desativar som</span></button>
+        <button class="player-full" type="button">Tela cheia</button>
+      </div>'''
 def grid(items):
     s='\n    <div class="media-grid">'
     for src,w,h,alt in items:
@@ -370,7 +381,7 @@ h+=sec('Resultado','''<div class="results">
           <div><span class="result-num">R$ 30 mi</span><span class="caps">faturamento do lançamento</span></div>
         </div>
         <div class="prose"><p>A marca e o sistema visual sustentaram um lançamento que faturou R$ 30 milhões, com um time interno de três pessoas e designers freelancers sob a minha liderança.</p></div>''',cls='section-body')
-h+=foot('novo-traco','Novo Traço')
+h+=foot('festival-de-natal-equatorial','Festival de Natal Equatorial')
 open('projetos/funnel-builder.html','w').write(h)
 
 # ============ ZOUTI ============
@@ -404,6 +415,64 @@ h+=grid([('zouti/metricas.jpg',1080,1350,'Post de métricas: cards em perspectiv
 h+=sec('Resultado','''<p>Um conjunto de templates com regras claras de cor, tipografia, luz e composição, pronto para receber novas funcionalidades sem precisar reinventar o layout. Cada post apresenta uma única ideia, e o feed inteiro se reconhece como Zouti.</p>''')
 h+=foot('be-brave','Be Brave Lab')
 open('projetos/zouti.html','w').write(h)
+
+# ============ NATAL EQUATORIAL ============
+n[0]=0
+h=head('festival-de-natal-equatorial','Festival de Natal Equatorial','Redesign da marca do Festival de Natal Equatorial para a edição especial de 5 anos, em São Luís do Maranhão: logo, identidade visual, telões e cenografia. Projeto de Isadora Camargo.','assets/img/natal-equatorial/capa.jpg',1459,768,'Tela do Festival de Natal: a marca de 5 anos numa estrela azul, entre luas e flores amarelas','redesign, identidade visual, festival, música, Natal, São Luís, motion, cenografia')
+h+=casehead('Festival de Natal<br>Equatorial','O redesign da marca de um festival de música gratuito em São Luís, feito para a edição especial de 5 anos.',
+ [('Cliente','Novo Traço e Equatorial'),('Ano','2026'),('Local','São Luís, MA'),('Escopo','Redesign de marca, identidade visual, telões e cenografia')])
+h+='''
+    <div class="logo-hero">
+      <img src="../assets/img/natal-equatorial/logo-5-anos.svg" width="351" height="234" alt="Nova marca do Festival de Natal em azul e dourado, com a faixa 5 anos">
+    </div>
+'''
+h+=sec('Contexto','''<p>O Festival de Natal Equatorial acontece desde 2022 na Praça Maria Aragão, em São Luís, com shows gratuitos que reúnem artistas nacionais e maranhenses. Em 2026, nos dias 18 e 19 de dezembro, chegou à quinta edição.</p>
+        <p>A marca já existia. A edição de 5 anos foi a ocasião para redesenhá-la e construir um universo visual em torno dela.</p>''')
+h+=sec('Redesign','''<p>O desafio do redesign era deixar a marca mais regional, com mais cara de festival e um logo mais legível, sem perder a identidade da patrocinadora, a Equatorial.</p>
+        <p>A estrutura foi mantida: a estrela no pingo do i, o arco que separa as duas linhas e a composição empilhada. O desenho das letras mudou. "festival" ganhou peso, e "Natal" trocou os traços finos e o ornamento do N por uma serifa mais sólida, que se lê melhor de longe e em tamanho pequeno.</p>
+        <p>Uma faixa com "5 anos" completa a assinatura comemorativa e pode sair quando a edição passar.</p>''')
+h+=sec('Identidade','''<p>A regionalidade veio da arquitetura. O Maranhão tem uma herança colonial muito forte, com casarões cobertos de azulejos portugueses, e foi daí que a identidade partiu.</p>
+        <p>O azul continuou bem forte, porque é o tom da Equatorial. Amarelo, vermelho e laranja entram como luz.</p>
+        <p>Ornamentos, arabescos, flores locais e texturas dão a cara de festival, ao lado de luas, sóis e estrelas de oito pontas.</p>''')
+h+=sec('Comercial','''<p>Na divulgação, a identidade virou um comercial de 30 segundos. A estrela da marca recorta as imagens de cada artista, e as janelas dos casarões apresentam as outras atrações, até a chamada com data e local.</p>''')
+h+=vid('natal-comercial',1920,1080,'Comercial do Festival de Natal: público e palco à noite, a marca sobre os casarões, os artistas recortados por estrelas coloridas e a chamada para 18 e 19 de dezembro na Praça Maria Aragão',cls='media--player').replace('</video>','</video>'+player(30))
+h+=sec('Telões','''<p>No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. A mesma lógica vale para a noite inteira, das chamadas de cada artista ao encerramento.</p>''')
+h+=vid('natal-teloes',1920,606,'Os três telões do palco lado a lado: a animação das flores e luas atravessa os painéis laterais e o telão central, que termina na marca Festival de Natal 5 anos',cls='media--teloes')
+h+=vid('natal-teloes-gilsons',1920,606,'Três telões na chamada A seguir no palco, Gilsons: imagens da banda, a faixa de sóis e estrelas e o nome em vermelho',cls='media--teloes')
+h+=vid('natal-teloes-encerramento',1920,606,'Três telões no encerramento: no centro, Feliz Natal, até o ano que vem; nas laterais, flores e luas',cls='media--teloes')
+h+=colors('marca Festival de Natal',[
+ dict(name='Azul Royal',hex='0C18A8',cmyk='100 89 16 2'),
+ dict(name='Azul Noite',hex='171472',cmyk='100 94 29 29'),
+ dict(name='Azul Médio',hex='003E91',cmyk='100 82 20 4'),
+ dict(name='Azul Claro',hex='00AAE8',cmyk='74 14 0 0'),
+ dict(name='Ouro',hex='E8A82B',cmyk='8 38 95 1'),
+ dict(name='Laranja',hex='E5732A',cmyk='5 66 96 0'),
+ dict(name='Amarelo',hex='FECC07',cmyk='0 21 96 0'),
+ dict(name='Vermelho',hex='E94539',cmyk='0 87 83 0')],note='HEX · RGB · CMYK',cols=4)
+h+=sec('Cenografia','''<p>Fora da tela, os mesmos elementos viram volume. As estrelas se acendem, as flores sobem pelas laterais e o casario vira cenário para fotos, ao lado de painéis com versos dos artistas.</p>''')
+h+=img('natal-equatorial/cenografia-1.jpg',1920,1080,'Projeto 3D da cenografia: painel instagramável com casarões, estrelas luminosas e o medalhão da marca, entre muros de cartazes')
+h+=grid([('natal-equatorial/cenografia-2.jpg',1920,1080,'Projeto 3D da cenografia: detalhe do painel com azulejos de flores, luas e estrelas atrás dos casarões'),('natal-equatorial/cenografia-3.jpg',1920,1080,'Projeto 3D da cenografia: pórtico com arabescos dourados, cordão de luzes e casarões recortados em camadas')])
+h+=img('natal-equatorial/copo.png',605,786,'Copo amarelo do festival com a marca em azul, casarões na base e recortes dos cartazes').replace('media media--bleed','media media--cut')
+h+=sec('Redes','''<p>Nas redes, a identidade apresenta a história do festival. Um Reels relembra quem já subiu ao palco, e cada ano ganha a sua combinação de estrela, lua e flores. As artes de divulgação apresentam cada atração na moldura de sóis e estrelas.</p>
+        <p><a class="link" href="https://www.instagram.com/festnatalslz/" target="_blank" rel="noopener">Ver o perfil @festnatalslz no Instagram</a></p>''')
+h+='''
+    <div class="reels">
+      <figure class="media">'''+picture('natal-equatorial/redes-gilsons.jpg',1080,2003,'Arte de divulgação dos Gilsons: foto do trio em moldura azul de sóis e estrelas, faixa laranja com o nome, a data 18/12 e a marca do festival em azul sobre amarelo',' loading="lazy"')+'''</figure>'''+vid('natal-reels',720,1280,'Reels Quem já subiu nesse palco: a marca, os anos do festival e os artistas de cada edição',bleed=False,cls='media--player').replace('</video>','</video>'+player(76))+'''      <figure class="media">'''+picture('natal-equatorial/redes-roberta-sa.jpg',1080,2003,'Arte de divulgação de Roberta Sá: retrato em moldura azul de sóis e estrelas, faixa coral com o nome, a data 18/12 e a marca do festival em branco sobre azul',' loading="lazy"')+'''</figure>
+    </div>
+'''
+h+=sec('No palco','''<p>Em dezembro de 2026, a marca ocupou a testeira, os telões e a boca de cena na Praça Maria Aragão.</p>''')
+h+=img('natal-equatorial/palco-fogos.jpg',2000,1333,'Fogos de artifício sobre o palco do festival durante o show de Geraldo Azevedo, com a testeira azul e amarela e estrelas luminosas')
+h+=grid([('natal-equatorial/palco-logo.jpg',2000,1124,'Banda tocando diante do telão azul com a nova marca, luas e flores amarelas'),('natal-equatorial/palco-flora.jpg',2000,1124,'Banda tocando diante do telão com flores em coral e amarelo sobre azul')])
+h+=img('natal-equatorial/orquestra.jpg',2000,1333,'Orquestra e maestro no palco, com a nova marca no telão ao fundo')
+h+=grid([('natal-equatorial/palco-cenografia.jpg',2000,1125,'Público diante do palco, com a marca no medalhão da testeira, arabescos amarelos e flores nas laterais'),('natal-equatorial/palco-orquestra.jpg',2000,1125,'Orquestra e coro no palco diante do telão com luas, estrelas e a assinatura da Equatorial')])
+h+=sec('Time','''<dl class="time">
+          <div><dt>Direção de arte e design</dt><dd>Isadora Camargo</dd></div>
+          <div><dt>Curadoria artística</dt><dd>Rafaello Ramundo</dd></div>
+          <div><dt>Edição de vídeo</dt><dd>Mose</dd></div>
+          <div><dt>Design</dt><dd>Felipe Foster<br>Fernando Torres</dd></div>
+        </dl>''')
+h+=foot('novo-traco','Novo Traço')
+open('projetos/festival-de-natal-equatorial.html','w').write(h)
 
 # versão em inglês + seletor de idioma
 import runpy

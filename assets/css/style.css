@@ -2062,3 +2062,242 @@ picture {
     animation: none;
   }
 }
+
+/* ---------- Festival de Natal Equatorial ---------- */
+
+/* Peça recortada, direto sobre o fundo da página */
+.media--cut {
+  display: flex;
+  justify-content: center;
+  padding: clamp(48px, 7vw, 112px) 0;
+}
+
+.media--cut img {
+  width: min(64vw, 520px);
+  height: auto;
+}
+
+/* Três telões num vídeo só (sincronizados): o recorte deixa o fundo do site
+   aparecer entre as telas, no lugar do preto do arquivo */
+.media--teloes {
+  position: relative;
+  aspect-ratio: 2414 / 664;
+  overflow: hidden;
+}
+
+.media--teloes video {
+  position: absolute;
+  top: -10.843%;
+  left: -3.024%;
+  width: 106.048%;
+  max-width: none;
+  height: auto;
+  clip-path: polygon(2.852% 91.089%, 2.852% 8.911%, 15.742% 8.911%, 15.742% 91.089%, 17.461% 91.089%, 17.461% 8.911%, 82.539% 8.911%, 82.539% 91.089%, 84.258% 91.089%, 84.258% 8.911%, 97.148% 8.911%, 97.148% 91.089%);
+}
+
+.media--teloes + .media {
+  margin-top: min(1.65vw, 28px);
+}
+
+/* 8 cores no tablet: duas linhas de quatro, sem sobra */
+@media (min-width: 601px) and (max-width: 900px) {
+  .cs:has(> :nth-child(8):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* O texto das seções vai até o fim da linha, em todos os cases */
+.section-body.prose {
+  max-width: none;
+}
+
+/* Ficha do time no fim do case */
+.time {
+  margin: 0;
+}
+
+.time div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.time div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.time dt {
+  color: var(--ink-soft);
+}
+
+.time dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* Vídeo com controles: a barra fica embaixo, sem cobrir a imagem */
+.media--player video {
+  /* vídeo e barra cabem juntos na tela */
+  width: min(100%, calc((100svh - 210px) * 16 / 9));
+  height: auto;
+  margin: 0 auto;
+  cursor: pointer;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 12px clamp(14px, 2vw, 28px);
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 14px var(--gutter);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.player button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.player button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.player-play {
+  min-width: 7ch;
+}
+
+.player-sound {
+  min-width: 14ch;
+}
+
+.player-time {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.player-play span:last-child,
+.player-sound span:last-child,
+.is-playing .player-play span:first-child,
+.is-loud .player-sound span:first-child {
+  display: none;
+}
+
+.is-playing .player-play span:last-child,
+.is-loud .player-sound span:last-child {
+  display: inline;
+}
+
+.player-seek {
+  --p: 0%;
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  background: linear-gradient(var(--ink), var(--ink)) 0 50% / var(--p) 2px no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 50% / 100% 2px no-repeat;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.player-seek::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  -webkit-appearance: none;
+}
+
+.player-seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .player {
+    flex-wrap: wrap;
+  }
+
+  .player-seek {
+    order: -1;
+    flex: 1 0 100%;
+  }
+
+  .player-full {
+    margin-left: auto;
+  }
+}
+
+/* Redes: uma arte de cada lado e o vídeo no meio, todos com a mesma altura.
+   As colunas seguem a proporção das peças: artes 1080x2003, vídeo 1080x1920 */
+.reels {
+  /* largura do vídeo que cabe na tela junto com os controles */
+  --reel: max(280px, calc((100svh - 240px) * 9 / 16));
+  display: grid;
+  grid-template-columns: 0.9586fr 1fr 0.9586fr;
+  gap: 24px;
+  align-items: start;
+  max-width: calc(var(--reel) * 2.9172 + 48px);
+  margin: 0 auto 72px;
+}
+
+.reels .media {
+  margin: 0;
+}
+
+.reels .media video,
+.reels .media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* no celular, o vídeo vem primeiro e as artes ficam lado a lado embaixo */
+@media (max-width: 700px) {
+  .reels {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 12px;
+  }
+
+  .reels .media--player {
+    order: -1;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, var(--reel));
+  }
+}
+
+.reels .player {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 20px;
+  padding: 10px 0 0;
+}
+
+.reels .player-seek {
+  order: -1;
+  grid-column: 1 / -1;
+}
+
+.reels .player-time,
+.reels .player-full {
+  text-align: right;
+}
