@@ -197,7 +197,14 @@
     });
     seek.addEventListener("change", () => { dragging = false; });
 
-    fig.querySelector(".player-sound").addEventListener("click", () => { video.muted = !video.muted; });
+    /* ligar o som recomeça o vídeo, para ninguém pegar o áudio no meio */
+    fig.querySelector(".player-sound").addEventListener("click", () => {
+      video.muted = !video.muted;
+      if (video.muted) return;
+      video.currentTime = 0;
+      paint(0);
+      if (video.paused) toggle();
+    });
 
     const full = fig.querySelector(".player-full");
     if (!video.requestFullscreen && !video.webkitEnterFullscreen) full.hidden = true;

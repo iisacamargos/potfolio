@@ -136,6 +136,15 @@ def vid(name,w,h,label,bleed=True,band=None,cls=''):
       </video>
     </figure>
 '''
+def player(s):
+    return f'''
+      <div class="player" role="group" aria-label="Controles do vídeo">
+        <button class="player-play" type="button"><span>Tocar</span><span>Pausar</span></button>
+        <input class="player-seek" type="range" min="0" max="{s}" step="0.1" value="0" aria-label="Posição no vídeo">
+        <span class="player-time">0:00 / {s//60}:{s%60:02d}</span>
+        <button class="player-sound" type="button"><span>Ativar som</span><span>Desativar som</span></button>
+        <button class="player-full" type="button">Tela cheia</button>
+      </div>'''
 def grid(items):
     s='\n    <div class="media-grid">'
     for src,w,h,alt in items:
@@ -433,14 +442,7 @@ h+=colors('marca Festival de Natal',[
  dict(name='Amarelo',hex='FECC07',cmyk='0 21 96 0'),
  dict(name='Vermelho',hex='E94539',cmyk='0 87 83 0')],note='HEX · RGB · CMYK',cols=4)
 h+=sec('Comercial','''<p>Na divulgação, a identidade virou um comercial de 30 segundos. A estrela da marca recorta as imagens de cada artista, e as janelas dos casarões apresentam as outras atrações, até a chamada com data e local.</p>''')
-h+=vid('natal-comercial',1920,1080,'Comercial do Festival de Natal: público e palco à noite, a marca sobre os casarões, os artistas recortados por estrelas coloridas e a chamada para 18 e 19 de dezembro na Praça Maria Aragão',cls='media--player').replace('</video>','''</video>
-      <div class="player" role="group" aria-label="Controles do vídeo">
-        <button class="player-play" type="button"><span>Tocar</span><span>Pausar</span></button>
-        <input class="player-seek" type="range" min="0" max="30" step="0.1" value="0" aria-label="Posição no vídeo">
-        <span class="player-time">0:00 / 0:30</span>
-        <button class="player-sound" type="button"><span>Ativar som</span><span>Desativar som</span></button>
-        <button class="player-full" type="button">Tela cheia</button>
-      </div>''')
+h+=vid('natal-comercial',1920,1080,'Comercial do Festival de Natal: público e palco à noite, a marca sobre os casarões, os artistas recortados por estrelas coloridas e a chamada para 18 e 19 de dezembro na Praça Maria Aragão',cls='media--player').replace('</video>','</video>'+player(30))
 h+=sec('Telões','''<p>No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. A mesma lógica vale para a noite inteira, das chamadas de cada artista ao encerramento.</p>''')
 h+=vid('natal-teloes',1920,606,'Os três telões do palco lado a lado: a animação das flores e luas atravessa os painéis laterais e o telão central, que termina na marca Festival de Natal 5 anos',cls='media--teloes')
 h+=vid('natal-teloes-gilsons',1920,606,'Três telões na chamada A seguir no palco, Gilsons: imagens da banda, a faixa de sóis e estrelas e o nome em vermelho',cls='media--teloes')
@@ -449,12 +451,10 @@ h+=sec('Cenografia','''<p>Fora da tela, os mesmos elementos viram volume. As est
 h+=img('natal-equatorial/cenografia-1.jpg',1920,1080,'Projeto 3D da cenografia: painel instagramável com casarões, estrelas luminosas e o medalhão da marca, entre muros de cartazes')
 h+=grid([('natal-equatorial/cenografia-2.jpg',1920,1080,'Projeto 3D da cenografia: detalhe do painel com azulejos de flores, luas e estrelas atrás dos casarões'),('natal-equatorial/cenografia-3.jpg',1920,1080,'Projeto 3D da cenografia: pórtico com arabescos dourados, cordão de luzes e casarões recortados em camadas')])
 h+=img('natal-equatorial/copo.png',605,786,'Copo amarelo do festival com a marca em azul, casarões na base e recortes dos cartazes').replace('media media--bleed','media media--cut')
-h+=sec('Redes','''<p>Nas redes, a identidade apresenta a história do festival. Um Reels anuncia a edição de 5 anos. Outro relembra quem já subiu ao palco, e nele cada ano ganha a sua combinação de estrela, lua e flores.</p>''')
+h+=sec('Redes','''<p>Nas redes, a identidade apresenta a história do festival. Um Reels relembra quem já subiu ao palco, e cada ano ganha a sua combinação de estrela, lua e flores.</p>
+        <p><a class="link" href="https://www.instagram.com/festnatalslz/" target="_blank" rel="noopener">Ver o perfil @festnatalslz no Instagram</a></p>''')
 h+='''
-    <div class="insta">'''+''.join(f'''
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/{u}/" data-instgrm-version="14"><a class="link" href="https://www.instagram.com/{u}/" target="_blank" rel="noopener">{t}</a></blockquote>''' for u,t in (('p/DfSuEbOzzX1','Ver a primeira publicação no Instagram'),('p/DfX_DklzZi7','Ver a segunda publicação no Instagram'),('festnatalslz','Ver o perfil @festnatalslz no Instagram')))+'''
-    </div>
-    <script async src="https://www.instagram.com/embed.js"></script>
+    <div class="reels">'''+vid('natal-reels',720,1280,'Reels Quem já subiu nesse palco: a marca, os anos do festival e os artistas de cada edição',bleed=False,cls='media--player').replace('</video>','</video>'+player(76))+'''    </div>
 '''
 h+=sec('No palco','''<p>Em dezembro de 2026, a marca ocupou a testeira, os telões e a boca de cena na Praça Maria Aragão.</p>''')
 h+=img('natal-equatorial/palco-fogos.jpg',2000,1333,'Fogos de artifício sobre o palco do festival durante o show de Geraldo Azevedo, com a testeira azul e amarela e estrelas luminosas')

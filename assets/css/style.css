@@ -2240,26 +2240,38 @@ picture {
   }
 }
 
-/* Publicações do Instagram lado a lado. O embed oficial exige 326px de largura */
-.insta {
-  /* enquanto carrega, o embed fica solto e mais largo que a página */
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(326px, 100%), 1fr));
-  align-items: start;
-  gap: 24px;
+/* Vídeos verticais com controles, um ou mais lado a lado, no meio da página */
+.reels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px 24px;
   margin-bottom: 72px;
 }
 
-.insta .instagram-media {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  margin: 0 !important;
+.reels .media {
+  /* vídeo e controles cabem juntos na tela */
+  width: min(100%, max(280px, calc((100svh - 240px) * 9 / 16)));
+  margin: 0;
 }
 
-.insta blockquote.instagram-media {
-  padding: 24px 0;
-  border-top: 1px solid var(--line);
+.reels .media video {
+  width: 100%;
+}
+
+.reels .player {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 20px;
+  padding: 10px 0 0;
+}
+
+.reels .player-seek {
+  order: -1;
+  grid-column: 1 / -1;
+}
+
+.reels .player-time,
+.reels .player-full {
+  text-align: right;
 }
