@@ -390,7 +390,7 @@ h+=sec('Resultado','''<div class="results">
           <div><span class="result-num">R$ 30 mi</span><span class="caps">faturamento do lançamento</span></div>
         </div>
         <div class="prose"><p>A marca e o sistema visual sustentaram um lançamento que faturou R$ 30 milhões, com um time interno de três pessoas e designers freelancers sob a minha liderança.</p></div>''',cls='section-body')
-h+=foot('novo-traco','Novo Traço')
+h+=foot('festival-de-natal-equatorial','Festival de Natal Equatorial')
 open('projetos/funnel-builder.html','w').write(h)
 
 # ============ ZOUTI ============
@@ -473,7 +473,7 @@ h+=sec('Time','''<dl class="time">
           <div><dt>Edição de vídeo</dt><dd>Mose</dd></div>
           <div><dt>Design</dt><dd>Felipe Foster<br>Fernando Torres</dd></div>
         </dl>''')
-h+=foot('zouti','Zouti')
+h+=foot('novo-traco','Novo Traço')
 open('projetos/festival-de-natal-equatorial.html','w').write(h)
 
 # versão em inglês + seletor de idioma
