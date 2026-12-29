@@ -194,7 +194,7 @@ h+=img('novo-traco/nt-stories.jpg',1920,1133,'Dois stories de shows com data, no
 h+=vid('novo-traco-agenda',1920,1080,'Post animado da agenda de fevereiro de 2026 da Novo Traço com traço laranja, mostrado no feed do Instagram')
 h+=img('novo-traco/nt-ecobag.jpg',1920,1280,'Pessoa caminhando com ecobag azul estampada com a assinatura manuscrita Novo Traço e as palavras Arte, Música, Emoção, Alegria')
 h+=sec('Resultado','''<p>O sistema hoje sustenta toda a comunicação do grupo, dos eventos ao digital, e cada novo projeto nasce dentro dele. Como diretora de arte, coordeno um time de três designers e desenvolvo os manuais e guidelines que mantêm a marca consistente entre equipes e parceiros.</p>''')
-h+=foot('orquestra-novo-traco','Orquestra Novo Traço')
+h+=foot('nt-sessions','NT Sessions')
 open('projetos/novo-traco.html','w').write(h)
 
 
@@ -254,7 +254,7 @@ h+='''
     </figure>
 '''
 h+=sec('No ecossistema','<p>A NT Records é a submarca do grupo <a class="link" href="novo-traco">Novo Traço</a> dedicada a lançar e manter vivo o catálogo dos artistas. Ela herda o traço do grupo e o assina com "by Novo Traço", mas tem voz própria, mais urbana e mais institucional ao mesmo tempo.</p>')
-h+=foot('nt-sessions','NT Sessions')
+h+=foot('anju-mace','ANJU MACE')
 open('projetos/nt-records.html','w').write(h)
 
 
@@ -304,7 +304,7 @@ h+=sec('Ouça e assista','''<p>As sessões estão nas plataformas de música e n
           </div>
         </div>''',cls='section-body')
 h+=sec('No ecossistema','<p>O NT Sessions é um projeto da <a class="link" href="novo-traco">Novo Traço</a> com a <a class="link" href="orquestra-novo-traco">Orquestra Novo Traço</a>. Herda as cores, a Univers e o traço feito à mão do sistema, e os coloca a serviço de um encontro: o erudito e a rua no mesmo palco.</p>')
-h+=foot('anju-mace','ANJU MACE')
+h+=foot('orquestra-novo-traco','Orquestra Novo Traço')
 open('projetos/nt-sessions.html','w').write(h)
 
 # ============ LATINJAZZ ============
