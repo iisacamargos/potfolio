@@ -27,23 +27,75 @@
   });
 })();
 
-/* Vídeos dos cases: tocam só quando estão na tela; quem pede menos
-   movimento vê apenas o quadro final (poster). */
+/* Vídeos: rodam sempre que qualquer parte deles está na tela. O navegador pode
+   interromper um vídeo sozinho (aba em segundo plano, economia de energia, queda
+   de rede); por isso cada um é vigiado e volta a tocar, de onde parou. Só fica
+   parado o que a pessoa pausou (data-stopped). Quem pede menos movimento vê
+   apenas o quadro final (poster). */
 (() => {
   const videos = document.querySelectorAll("video.autoplay");
   if (!videos.length) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const CHECK = 2000; // intervalo da vigia, em ms
+  const STALL = 12000; // tempo sem avançar nem baixar nada até recarregar
+  const onScreen = new Map(); // vídeo -> último avanço visto
+
+  const progress = (v) => {
+    const b = v.buffered;
+    return `${v.currentTime}/${b.length ? b.end(b.length - 1) : 0}`;
+  };
+  const play = (v) => {
+    if (onScreen.has(v) && !v.dataset.stopped && v.paused && !document.hidden) {
+      v.play().catch(() => {});
+    }
+  };
+  const reload = (v) => {
+    const at = v.currentTime;
+    v.load();
+    if (at) v.addEventListener("loadedmetadata", () => { v.currentTime = at; }, { once: true });
+    play(v);
+  };
+  const check = () => {
+    if (document.hidden) return;
+    const now = performance.now();
+    onScreen.forEach((last, v) => {
+      const mark = progress(v);
+      if (v.dataset.stopped || mark !== last.mark) {
+        onScreen.set(v, { mark, at: now });
+      } else if (now - last.at > STALL) {
+        onScreen.set(v, { mark, at: now });
+        // pausado com dados prontos: o navegador só não deixou tocar ainda
+        if (v.error || v.readyState < 3) return reload(v);
+      }
+      play(v);
+    });
+  };
+  // ao voltar para a página, a contagem de travamento recomeça
+  const resume = () => {
+    onScreen.forEach((last, v) => onScreen.set(v, { mark: last.mark, at: performance.now() }));
+    check();
+  };
+
   const io = new IntersectionObserver((entries) => {
     entries.forEach(({ target, isIntersecting }) => {
       if (isIntersecting) {
-        if (target.dataset.stopped) return; // pausado por quem assiste
-        target.play().catch(() => {});
+        if (!onScreen.has(target)) onScreen.set(target, { mark: progress(target), at: performance.now() });
+        play(target);
       } else {
+        onScreen.delete(target);
         target.pause();
       }
     });
-  }, { threshold: 0.25 });
+  }, { rootMargin: "10% 0px" });
   videos.forEach((v) => io.observe(v));
+
+  setInterval(check, CHECK);
+  document.addEventListener("visibilitychange", resume);
+  window.addEventListener("pageshow", resume);
+  window.addEventListener("online", resume);
+  // no modo de economia de energia, o celular só libera o vídeo depois de um toque
+  ["touchend", "click"].forEach((e) => document.addEventListener(e, check, { passive: true }));
 })();
 
 /* Home: alterna os projetos entre grade e lista. A grade é sempre o padrão:
@@ -156,6 +208,10 @@
 /* Vídeo com controles: tocar, pausar, avançar, voltar, som e tela cheia. */
 (() => {
   const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const onView = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight;
+  };
   document.querySelectorAll(".media--player").forEach((fig) => {
     const video = fig.querySelector("video");
     const seek = fig.querySelector(".player-seek");
@@ -180,8 +236,19 @@
 
     fig.querySelector(".player-play").addEventListener("click", toggle);
     video.addEventListener("click", toggle);
-    video.addEventListener("play", () => fig.classList.add("is-playing"));
-    video.addEventListener("pause", () => fig.classList.remove("is-playing"));
+    video.addEventListener("play", () => {
+      delete video.dataset.stopped;
+      fig.classList.add("is-playing");
+    });
+    /* pausa feita nos controles do próprio navegador (tela cheia) ou com o som
+       ligado (tecla de mídia, fone) também é escolha da pessoa */
+    video.addEventListener("pause", () => {
+      fig.classList.remove("is-playing");
+      const full = document.fullscreenElement === video || video.webkitDisplayingFullscreen;
+      if ((full || !video.muted) && !document.hidden && onView(video)) video.dataset.stopped = "1";
+    });
+    // o iPhone pausa sozinho ao fechar a tela cheia
+    video.addEventListener("webkitendfullscreen", () => { delete video.dataset.stopped; });
     video.addEventListener("volumechange", () => fig.classList.toggle("is-loud", !video.muted));
     video.addEventListener("loadedmetadata", () => { seek.max = video.duration; });
     video.addEventListener("timeupdate", () => {
