@@ -7,8 +7,8 @@ os.chdir(os.path.dirname(HERE))
 from ds import *
 BASE='https://isadoracamargo.com.br'
 def head(slug,title,desc,ogimg,ogw,ogh,ogalt,keywords,fonts=''):
-    ld=[{"@context":"https://schema.org","@type":"CreativeWork","name":title+" — Identidade visual","headline":title+" — Identidade visual","description":desc,"image":f"{BASE}/{ogimg}","url":f"{BASE}/projetos/{slug}.html","inLanguage":"pt-BR","creator":{"@type":"Person","name":"Isadora Camargo","url":BASE+"/"},"keywords":keywords,"genre":"Identidade visual"},
-        {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Isadora Camargo","item":BASE+"/"},{"@type":"ListItem","position":2,"name":title,"item":f"{BASE}/projetos/{slug}.html"}]}]
+    ld=[{"@context":"https://schema.org","@type":"CreativeWork","name":title+" — Identidade visual","headline":title+" — Identidade visual","description":desc,"image":f"{BASE}/{ogimg}","url":f"{BASE}/projetos/{slug}","inLanguage":"pt-BR","creator":{"@type":"Person","name":"Isadora Camargo","url":BASE+"/"},"keywords":keywords,"genre":"Identidade visual"},
+        {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Isadora Camargo","item":BASE+"/"},{"@type":"ListItem","position":2,"name":title,"item":f"{BASE}/projetos/{slug}"}]}]
     return f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -19,14 +19,14 @@ def head(slug,title,desc,ogimg,ogw,ogh,ogalt,keywords,fonts=''):
   <meta name="description" content="{desc}">
   <meta name="author" content="Isadora Camargo">
   <meta name="theme-color" content="#f6f4ef">
-  <link rel="canonical" href="{BASE}/projetos/{slug}.html">
+  <link rel="canonical" href="{BASE}/projetos/{slug}">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Isadora Camargo">
   <meta property="og:title" content="{title} — Isadora Camargo">
   <meta property="og:description" content="{desc}">
-  <meta property="og:url" content="{BASE}/projetos/{slug}.html">
+  <meta property="og:url" content="{BASE}/projetos/{slug}">
   <meta property="og:image" content="{BASE}/{ogimg}">
   <meta property="og:image:width" content="{ogw}">
   <meta property="og:image:height" content="{ogh}">
@@ -65,7 +65,7 @@ def head(slug,title,desc,ogimg,ogw,ogh,ogalt,keywords,fonts=''):
 '''
 def foot(nextslug,nextname):
     return f'''
-    <a class="case-next" href="{nextslug}.html" data-cursor="Próximo">
+    <a class="case-next" href="{nextslug}" data-cursor="Próximo">
       <span class="caps">Próximo projeto</span>
       <strong>{nextname} →</strong>
     </a>
@@ -167,7 +167,7 @@ h=head('novo-traco','Novo Traço','Identidade visual da Novo Traço, grupo de ar
 h+=casehead('Novo Traço','Uma marca-mãe para um grupo de arte e música: a expressividade brasileira traduzida em traço, cor e contraste.',
  [('Cliente','Novo Traço'),('Ano','2025 — 2026'),('Papel','Direção de arte'),('Escopo','Identidade visual, sistema de marca, submarcas, guidelines e digital')])
 h+=vid('novo-traco-logo',1920,1080,'Animação do logo Novo Traço: traços à mão, palavras e desenhos em amarelo surgem e a assinatura manuscrita NOVO TRAÇO se escreve em branco sobre fundo escuro')
-h+=sec('Contexto e desafio','''<p>A Novo Traço é um grupo de arte e cultura que reúne educação, música ao vivo e produção musical: NT Academy, NT Music Sessions, Jazz Proibidão, a <a class="link" href="orquestra-novo-traco.html">Orquestra Novo Traço</a> e a gravadora <a class="link" href="nt-records.html">NT Records</a>. Seu propósito é despertar e nutrir o espírito humano e impulsionar a prosperidade social através da potência da arte.</p>
+h+=sec('Contexto e desafio','''<p>A Novo Traço é um grupo de arte e cultura que reúne educação, música ao vivo e produção musical: NT Academy, NT Music Sessions, Jazz Proibidão, a <a class="link" href="orquestra-novo-traco">Orquestra Novo Traço</a> e a gravadora <a class="link" href="nt-records">NT Records</a>. Seu propósito é despertar e nutrir o espírito humano e impulsionar a prosperidade social através da potência da arte.</p>
         <p>O desafio era construir um sistema que reunisse projetos muito diferentes sob uma mesma voz, sem apagar a personalidade de cada um: do erudito da orquestra à urbanidade da gravadora.</p>''')
 h+=sec('Conceito','''<p>Contrastes e expressividade. A identidade nasce da expressividade como linguagem vital do povo brasileiro, onde a arte é ferramenta de sobrevivência, comunicação e identidade. Seus contrastes, entre erudito e popular, tradição e ruptura, dor e celebração, refletem a miscigenação cultural que gera impacto emocional e conexão real.</p>''')
 h+=sec('Feito à mão','<p>Os traços da marca não foram desenhados no computador. Eles nasceram de uma dinâmica com a equipe da Novo Traço no Rio de Janeiro: cada pessoa traçou com marcador, pincel e tinta, e esse material virou a base gráfica da identidade. É o que garante a expressividade genuína, impossível de simular digitalmente, e faz da marca algo construído pelas próprias pessoas que a vivem.</p>')
@@ -207,7 +207,7 @@ h+=img('novo-traco/orq-mockup.jpg',1920,1440,'Cartões de visita da Orquestra No
 h+=grid([('novo-traco/orq-moletom-branco.jpg',1920,1080,'Moletom branco com o símbolo ONT bordado no peito'),('novo-traco/orq-moletom-preto.jpg',1920,1080,'Moletom preto com o símbolo ONT grande nas costas')])
 h+=img('novo-traco/orq-foto.jpg',1920,1193,'Músico de moletom preto com o símbolo ONT nas costas, em um ensaio com violino')
 h+=vid('orquestra-logo',1920,1080,'Animação do símbolo ONT sendo traçado à mão e formando a assinatura orquestra Novo traço')
-h+=sec('No ecossistema','<p>A Orquestra é uma das submarcas do grupo <a class="link" href="novo-traco.html">Novo Traço</a>. O traço feito à mão permanece como elemento central no logotipo, no símbolo e nas aplicações, o que garante a unidade com o resto do grupo e preserva o caráter autoral da marca.</p>')
+h+=sec('No ecossistema','<p>A Orquestra é uma das submarcas do grupo <a class="link" href="novo-traco">Novo Traço</a>. O traço feito à mão permanece como elemento central no logotipo, no símbolo e nas aplicações, o que garante a unidade com o resto do grupo e preserva o caráter autoral da marca.</p>')
 h+=foot('nt-records','NT Records')
 open('projetos/orquestra-novo-traco.html','w').write(h)
 
@@ -244,7 +244,7 @@ h+='''
       </video>
     </figure>
 '''
-h+=sec('No ecossistema','<p>A NT Records é a submarca do grupo <a class="link" href="novo-traco.html">Novo Traço</a> dedicada a lançar e manter vivo o catálogo dos artistas. Ela herda o traço do grupo e o assina com "by Novo Traço", mas tem voz própria, mais urbana e mais institucional ao mesmo tempo.</p>')
+h+=sec('No ecossistema','<p>A NT Records é a submarca do grupo <a class="link" href="novo-traco">Novo Traço</a> dedicada a lançar e manter vivo o catálogo dos artistas. Ela herda o traço do grupo e o assina com "by Novo Traço", mas tem voz própria, mais urbana e mais institucional ao mesmo tempo.</p>')
 h+=foot('nt-sessions','NT Sessions')
 open('projetos/nt-records.html','w').write(h)
 
@@ -259,7 +259,7 @@ h+='''
       <img src="../assets/img/nt-sessions/logo.svg" width="478" height="573" fetchpriority="high" alt="Logo NT Sessions: as letras N e t pintadas à mão dentro de um quadro, com a palavra SESSIONS numa faixa embaixo">
     </div>
 '''
-h+=sec('Contexto','''<p>O NT Sessions é o projeto da <a class="link" href="novo-traco.html">Novo Traço</a> que coloca a <a class="link" href="orquestra-novo-traco.html">Orquestra Novo Traço</a> lado a lado com artistas essencialmente urbanos. Cada edição é uma collab: o repertório do artista ganha arranjos para orquestra, é gravado em sessão e vira EP nas plataformas, com vídeo no YouTube.</p>
+h+=sec('Contexto','''<p>O NT Sessions é o projeto da <a class="link" href="novo-traco">Novo Traço</a> que coloca a <a class="link" href="orquestra-novo-traco">Orquestra Novo Traço</a> lado a lado com artistas essencialmente urbanos. Cada edição é uma collab: o repertório do artista ganha arranjos para orquestra, é gravado em sessão e vira EP nas plataformas, com vídeo no YouTube.</p>
         <p>Já passaram pelo projeto L7NNON e Papatinho, MC Pedrinho e Froid. Além do formato digital, o NT Sessions tem uma versão ao vivo, que estreou no Theatro Municipal do Rio de Janeiro.</p>''')
 h+=vid('nts-testeira',1920,1032,'Animação da testeira de palco do NT Sessions Live: o logo, a palavra APRESENTA, os nomes L7NNON, Papatinho e orquestra Novo traço e traços pintados à mão em amarelo e azul')
 h+=sec('Identidade','''<p>O logo nasce do mesmo gesto da marca-mãe: as letras N e t pintadas à mão, presas num quadro como um selo, com SESSIONS numa faixa sólida. Funciona como carimbo, e por isso pode assinar qualquer capa, telão ou post sem disputar espaço com o artista.</p>
@@ -294,7 +294,7 @@ h+=sec('Ouça e assista','''<p>As sessões estão nas plataformas de música e n
             <a class="listen-link" href="https://www.youtube.com/@ntsessions/videos" target="_blank" rel="noopener">Assistir no YouTube ↗</a>
           </div>
         </div>''',cls='section-body')
-h+=sec('No ecossistema','<p>O NT Sessions é um projeto da <a class="link" href="novo-traco.html">Novo Traço</a> com a <a class="link" href="orquestra-novo-traco.html">Orquestra Novo Traço</a>. Herda as cores, a Univers e o traço feito à mão do sistema, e os coloca a serviço de um encontro: o erudito e a rua no mesmo palco.</p>')
+h+=sec('No ecossistema','<p>O NT Sessions é um projeto da <a class="link" href="novo-traco">Novo Traço</a> com a <a class="link" href="orquestra-novo-traco">Orquestra Novo Traço</a>. Herda as cores, a Univers e o traço feito à mão do sistema, e os coloca a serviço de um encontro: o erudito e a rua no mesmo palco.</p>')
 h+=foot('anju-mace','ANJU MACE')
 open('projetos/nt-sessions.html','w').write(h)
 
@@ -313,7 +313,7 @@ k=h.rfind('      </video>\n')+len('      </video>\n')
 h=h[:k]+'      <img class="logo-still" src="../assets/img/latinjazz/logo.svg" width="302" height="498" alt="Logotipo LatinJazz Brazil: LATIN e JAZZ em letras recortadas, com o losango da bandeira e a palavra BRAZIL">\n'+h[k:]
 h+=img('latinjazz/variacoes.png',1232,760,'Grade de variações do logo para animação: letras do LATIN JAZZ recombinadas com pontos e o losango da bandeira, formando pequenos rostos, figuras e símbolos',bleed=False)
 h+=sec('Cores','''<p>A paleta é construída a partir de cores vibrantes que dialogam com o universo tropical, expressivo e plural do Brasil. Amarelo, verde, rosa, azul, branco e preto convivem em contraste, como camadas de uma mesma colagem.</p>
-        <p>As cores vêm direto do sistema da <a class="link" href="novo-traco.html">Novo Traço</a>, marca-mãe do projeto, o que mantém a conexão entre os dois universos.</p>''')
+        <p>As cores vêm direto do sistema da <a class="link" href="novo-traco">Novo Traço</a>, marca-mãe do projeto, o que mantém a conexão entre os dois universos.</p>''')
 h+=colors('LatinJazz Brazil',[
  dict(name='Illuminating',hex='F6EA60',pantone='13-0647 TCX'),
  dict(name='First Tree',hex='00733C',pantone='18-6031 TCX'),
@@ -329,7 +329,7 @@ h+=img('latinjazz/revista.jpg',1920,957,'Revista aberta com a colagem dos dança
 h+=img('latinjazz/vinil.jpg',1920,1286,'Capa de disco de vinil amarela e rosa com um saxofonista na praia, o logo LatinJazz Brazil, traços pretos de pincel e etiquetas de código de barras')
 h+=img('latinjazz/cartazes.jpg',1920,1905,'Dois cartazes com raios verdes e amarelos, um saxofonista e uma trompetista de costas, colados em um muro sob casarões coloniais com céu azul')
 h+=img('latinjazz/banners.jpg',1920,1221,'Banners do LatinJazz Brazil pendurados entre colunas do Theatro Municipal: o logo sobre raios verdes e amarelos, o trompetista Dudu Santana e a data 30 de setembro às 19h')
-h+=sec('Uma marca Novo Traço','''<p>O LatinJazz Brazil é um projeto da <a class="link" href="novo-traco.html">Novo Traço</a>. Ele compartilha com a marca-mãe as cores, a Univers, a Margem e o gesto feito à mão, mas ganha um vocabulário próprio de colagem, raios de sol e papel amassado, pensado para se mexer nas redes, nos telões e na rua.</p>''')
+h+=sec('Uma marca Novo Traço','''<p>O LatinJazz Brazil é um projeto da <a class="link" href="novo-traco">Novo Traço</a>. Ele compartilha com a marca-mãe as cores, a Univers, a Margem e o gesto feito à mão, mas ganha um vocabulário próprio de colagem, raios de sol e papel amassado, pensado para se mexer nas redes, nos telões e na rua.</p>''')
 h+=foot('anju-mace','ANJU MACE')
 h=h.replace('<meta name="author"','<meta name="robots" content="noindex">\n  <meta name="author"',1)  # oculto por enquanto
 open('projetos/latinjazz-brazil.html','w').write(h)
