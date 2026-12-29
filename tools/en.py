@@ -587,6 +587,8 @@ EN = {
 'No palco, a identidade ganha movimento em três telões, pensados como um conjunto: flores, luas e faixas de estrelas passam de uma tela para a outra, das chamadas de cada artista ao encerramento.': 'On stage, the identity comes to life on three screens designed as a set: flowers, moons and bands of stars pass from one screen to the next, from the announcements for each artist to the closing.',
 'Animação da nova marca do Festival de Natal: o desenho vetorial das letras visto de perto, que se preenche de azul e dourado até formar a logo com a faixa 5 anos': 'Animation of the new Festival de Natal logo: the vector outlines of the letters seen up close, filling with blue and gold until they form the logo with the 5 anos ribbon',
 
+'Cartazes do Festival de Natal: as artes passam em sequência, com a marca de 5 anos, flores, estrelas e versos dos Gilsons, Roberta Sá, Geraldo Azevedo e Raíz Tribal': 'Festival de Natal posters: the artworks appear in sequence, with the 5-year logo, flowers, stars and lyrics by Gilsons, Roberta Sá, Geraldo Azevedo and Raíz Tribal',
+
 # ---------- idioma ----------
 "Idioma": "Language",
 "Idioma: Português (Brasil)": "Language: English",
