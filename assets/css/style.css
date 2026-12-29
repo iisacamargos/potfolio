@@ -1828,8 +1828,30 @@ a.is-case:hover strong {
   mix-blend-mode: multiply;
 }
 
+/* As bordas se dissolvem: quando o desenho passa do quadro, não aparece o
+   corte reto do vídeo. As faixas ficam fora da logo final do Natal. */
 .media--alpha video {
+  --fade-y: linear-gradient(to bottom, transparent, #000 7%, #000 78%, rgb(0 0 0 / 0.85) 84%, rgb(0 0 0 / 0.5) 91%, rgb(0 0 0 / 0.15) 97%, transparent);
   background: none;
+  -webkit-mask-image: var(--fade-y);
+  mask-image: var(--fade-y);
+}
+
+/* A logo final do Natal desce até 90% do quadro: faixa mais curta embaixo */
+.media--alpha video[poster*="natal-logo"] {
+  --fade-y: linear-gradient(to bottom, transparent, #000 7%, #000 90%, transparent);
+}
+
+/* Telas mais largas que --bleed-max: o vídeo não encosta na lateral da
+   janela, então os lados também se dissolvem */
+@media (min-width: 1729px) {
+  .media--alpha video {
+    --fade-x: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-image: var(--fade-y), var(--fade-x);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--fade-y), var(--fade-x);
+    mask-composite: intersect;
+  }
 }
 
 /* Símbolos com o significado ao lado */
