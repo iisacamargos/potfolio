@@ -189,7 +189,6 @@ h+=vid('novo-traco-making-2',1920,1080,'Bastidores em preto e branco: marcador e
 h+=sec('Tipografia','''<p>Uma paleta tipográfica dá a cada segmento de comunicação sua própria voz. A Univers, com pesos do Ultra Light ao Extra Black, permite misturar pesos dentro da mesma palavra. A Roslindale Narrow traz o refinamento editorial dos títulos, e a Margem assume o texto corrido e os pequenos detalhes.</p>''')
 h+=types('Novo Traço',[UNIVERS,ROSLINDALE,MARGEM])
 h+=img('novo-traco/nt-livro.jpg',1920,939,'Box de livros com o propósito da Novo Traço na capa, um traço vermelho em espiral e lombadas com nomes de artistas em Univers')
-h+=img('novo-traco/nt-cartazes.jpg',1920,1080,'Cartazes da NT Academy, com violoncelo em preto e branco e traço amarelo, e da NT Music Sessions, com cantora no palco e traço vermelho')
 h+=img('novo-traco/nt-stories.jpg',1920,1133,'Dois stories de shows com data, nome do artista na vertical e local em serifa: Zé Ibarra na Casa Light e Josiel Konrad no Circo Voador')
 h+=vid('novo-traco-agenda',1920,1080,'Post animado da agenda de fevereiro de 2026 da Novo Traço com traço laranja, mostrado no feed do Instagram')
 h+=img('novo-traco/nt-ecobag.jpg',1920,1280,'Pessoa caminhando com ecobag azul estampada com a assinatura manuscrita Novo Traço e as palavras Arte, Música, Emoção, Alegria')
