@@ -5,7 +5,9 @@
    ========================================================== */
 
 :root {
-  --bg: #f6f4ef;
+  /* O ruído (fim do arquivo) escurece um pouco a página: com ele por cima,
+     esta cor aparece na tela como #f6f4ef, o fundo do site */
+  --bg: #fffdf7;
   --bg-alt: #eeebe4;
   --ink: #1a1a1a;
   --ink-soft: #5c5952;
@@ -2322,4 +2324,51 @@ picture {
 .reels .player-time,
 .reels .player-full {
   text-align: right;
+}
+
+/* ---------- Ruído por cima do site ---------- */
+
+/* Grão fino, de um pixel, sobre todas as páginas. A camada passa um ladrilho
+   (256px) de cada lado da tela e muda de posição 16 vezes por segundo: só
+   desloca uma camada pronta, sem redesenhar a página nem bloquear cliques. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -256px;
+  z-index: 90;
+  background: url("../img/ruido.png") 0 0 / 256px 256px;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::after {
+    animation: ruido 1s steps(1) infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes ruido {
+  0% { transform: translate(-85px, 235px); }
+  6.25% { transform: translate(-173px, -48px); }
+  12.5% { transform: translate(83px, -226px); }
+  18.75% { transform: translate(-213px, 170px); }
+  25% { transform: translate(24px, -202px); }
+  31.25% { transform: translate(-63px, 48px); }
+  37.5% { transform: translate(-221px, 215px); }
+  43.75% { transform: translate(9px, -141px); }
+  50% { transform: translate(-231px, -206px); }
+  56.25% { transform: translate(-28px, -36px); }
+  62.5% { transform: translate(-215px, -127px); }
+  68.75% { transform: translate(-204px, 32px); }
+  75% { transform: translate(-33px, -220px); }
+  81.25% { transform: translate(173px, 39px); }
+  87.5% { transform: translate(-187px, 235px); }
+  93.75% { transform: translate(-136px, 72px); }
+}
+
+@media print {
+  body::after {
+    display: none;
+  }
 }
