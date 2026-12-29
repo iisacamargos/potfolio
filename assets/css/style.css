@@ -17,11 +17,11 @@
   --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* Conteúdo e imagens dividem a mesma largura máxima; o conteúdo só tem a margem.
-     Em telas maiores que isso, a página cresce por inteiro: ver "Telas largas" */
-  --gutter: clamp(16px, 4vw, 72px);
-  --max: 1728px;
-  --bleed-max: 1728px;
+  /* Uma largura só: linhas, textos, imagens, vídeos e controles começam e
+     terminam nas mesmas colunas. Em telas largas ela cresce: ver "Telas largas" */
+  --gutter: clamp(16px, 4vw, 48px);
+  --content: 1224px;
+  --max: calc(var(--content) + 2 * var(--gutter));
   /* Grid único: 12 colunas. As linhas fortes são os quartos (1, 4, 7 e 10):
      título na 1, texto na 7, fichas nos quartos */
   --grid: repeat(12, minmax(0, 1fr));
@@ -416,17 +416,6 @@ html.lenis body {
 .media img {
   width: 100%;
   background: var(--placeholder);
-}
-
-/* Imagem sangrada: ocupa a largura inteira da tela, fora da coluna */
-.bleed,
-.media--bleed {
-  width: min(100vw, var(--bleed-max));
-  margin-left: calc(50% - min(50vw, var(--bleed-max) / 2));
-}
-
-.media--bleed figcaption {
-  padding: 0 var(--gutter);
 }
 
 /* Respiro antes da linha que abre um novo capítulo depois de imagens */
@@ -1060,7 +1049,8 @@ a.is-case:hover strong {
   gap: 16px;
   padding-top: 20px;
   padding-bottom: 32px;
-  border-top: 1px solid var(--line);
+  /* linha na mesma largura do conteúdo, sem entrar na margem */
+  background: linear-gradient(var(--line), var(--line)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1175,8 +1165,6 @@ a.is-case:hover strong {
 .media-grid,
 .media-grid--3 {
   gap: 0;
-  width: min(100vw, var(--bleed-max));
-  margin-left: calc(50% - min(50vw, var(--bleed-max) / 2));
 }
 
 /* um bloco de imagem logo depois de outro: sem vão */
@@ -1329,7 +1317,7 @@ a.is-case:hover strong {
 .ts-svg {
   display: block;
   width: auto;
-  max-width: 100%;
+  max-width: 92%;
   height: clamp(36px, 5.6vw, 84px);
   color: var(--ink);
 }
@@ -1990,12 +1978,6 @@ a.is-case:hover strong {
   }
 }
 
-/* Imagem que fica na coluna (letras, animação do logo): não cresce sem limite */
-.media:not(.media--bleed, .media-grid > .media) {
-  max-width: 1400px;
-  margin-inline: auto;
-}
-
 /* Texto dos capítulos: vai até a margem direita, sem sobra de coluna */
 .section-body.prose {
   max-width: none;
@@ -2012,33 +1994,22 @@ a.is-case:hover strong {
 
 /* ==========================================================
    Telas largas
-   A disposição é a mesma do notebook; a página inteira ganha um pouco de
-   escala. Dois limites: cerca de 60% da tela num ultra-wide (perto dos
-   1920px dos vídeos, para não perder nitidez) e um vídeo 16:9 sempre
-   inteiro na altura da janela, abaixo do menu.
+   A disposição é a mesma do notebook; a coluna passa a ocupar 60% da tela e
+   a página ganha um pouco de escala. Dois limites: 2064px (perto dos 1920px
+   dos vídeos, para não perder nitidez) e a altura da janela, para um vídeo
+   16:9 aparecer inteiro com o menu e os controles.
    ========================================================== */
 
 @media (min-width: 1800px) {
   :root {
     --zoom: 1;
-    /* largura em que um 16:9 cabe na janela, descontando o menu fixo */
-    --bleed-max: clamp(1280px, calc((100svh / var(--zoom) - 72px) * 16 / 9), 1728px);
-    --max: var(--bleed-max);
+    --content: calc(clamp(1224px, min(60vw, (100svh - 130px) * 16 / 9), 2064px) / var(--zoom));
   }
 
   .topbar,
   main,
   .footer {
     zoom: var(--zoom);
-  }
-
-  /* medidas que dependem da altura da tela descontam a escala */
-  main .media--player video {
-    width: min(100%, calc((100svh / var(--zoom) - 210px) * 16 / 9));
-  }
-
-  main .reels {
-    --reel: max(280px, calc((100svh / var(--zoom) - 240px) * 9 / 16));
   }
 }
 
@@ -2310,10 +2281,8 @@ picture {
 
 /* Vídeo com controles: a barra fica embaixo, sem cobrir a imagem */
 .media--player video {
-  /* vídeo e barra cabem juntos na tela */
-  width: min(100%, calc((100svh - 210px) * 16 / 9));
+  width: 100%;
   height: auto;
-  margin: 0 auto;
   cursor: pointer;
 }
 
@@ -2323,7 +2292,7 @@ picture {
   gap: 12px clamp(14px, 2vw, 28px);
   max-width: var(--max);
   margin: 0 auto;
-  padding: 14px var(--gutter);
+  padding: 14px 0;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -2420,14 +2389,11 @@ picture {
 /* Redes: uma arte de cada lado e o vídeo no meio, todos com a mesma altura.
    As colunas seguem a proporção das peças: artes 1080x2003, vídeo 1080x1920 */
 .reels {
-  /* largura do vídeo que cabe na tela junto com os controles */
-  --reel: max(280px, calc((100svh - 240px) * 9 / 16));
   display: grid;
   grid-template-columns: 0.9586fr 1fr 0.9586fr;
   gap: 24px;
   align-items: start;
-  max-width: calc(var(--reel) * 2.9172 + 48px);
-  margin: 0 auto 72px;
+  margin: 0 0 72px;
 }
 
 .reels .media {
@@ -2451,8 +2417,6 @@ picture {
   .reels .media--player {
     order: -1;
     grid-column: 1 / -1;
-    justify-self: center;
-    width: min(100%, var(--reel));
   }
 }
 

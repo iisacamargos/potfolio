@@ -24,11 +24,11 @@ def webp(src_rel, width=None):
 def sizes_for(tag, ctx):
     g = ctx.rfind('<div class="media-grid')
     if g != -1 and ctx.rfind('</div>') < g:
-        return '(max-width: 700px) 100vw, 50vw'
+        return '(max-width: 700px) 94vw, (max-width: 1320px) 47vw, (max-width: 2040px) 612px, 30vw'
     tile = ctx.rfind('<a class="work-tile')
     if tile != -1 and 'work-tile--feature' not in ctx[tile:tile + 60]:
-        return '(max-width: 700px) 100vw, 50vw'
-    return '(max-width: 1728px) 100vw, 1728px'
+        return '(max-width: 700px) 94vw, (max-width: 1320px) 47vw, (max-width: 2040px) 612px, 30vw'
+    return '(max-width: 1320px) 94vw, (max-width: 2040px) 1224px, 60vw'
 
 def process(path):
     h = open(path).read()
