@@ -275,7 +275,6 @@ EN = {
 "Serifa display estreita": "Narrow display serif",
 "Texto corrido e pequenos detalhes": "Body copy and small details",
 "Box de livros com o propósito da Novo Traço na capa, um traço vermelho em espiral e lombadas com nomes de artistas em Univers": "Book box set with Novo Traço's purpose on the cover, a red spiral stroke and spines with artist names in Univers",
-"Cartazes da NT Academy, com violoncelo em preto e branco e traço amarelo, e da NT Music Sessions, com cantora no palco e traço vermelho": "Posters for NT Academy, with a black and white cello and a yellow stroke, and NT Music Sessions, with a singer on stage and a red stroke",
 "Dois stories de shows com data, nome do artista na vertical e local em serifa: Zé Ibarra na Casa Light e Josiel Konrad no Circo Voador": "Two show stories with the date, the artist's name set vertically and the venue in a serif: Zé Ibarra at Casa Light and Josiel Konrad at Circo Voador",
 "Post animado da agenda de fevereiro de 2026 da Novo Traço com traço laranja, mostrado no feed do Instagram": "Animated post for Novo Traço's February 2026 schedule with an orange stroke, shown in the Instagram feed",
 "Pessoa caminhando com ecobag azul estampada com a assinatura manuscrita Novo Traço e as palavras Arte, Música, Emoção, Alegria": "Person walking with a blue tote bag printed with the handwritten Novo Traço signature and the words Arte, Música, Emoção, Alegria",
@@ -586,6 +585,7 @@ EN = {
 'A estrutura foi mantida: a estrela no pingo do i, o arco e a composição empilhada. "festival" ganhou peso, e "Natal", uma serifa mais sólida, que se lê melhor de longe.': 'The structure stayed: the star over the i, the arc and the stacked composition. "festival" gained weight, and "Natal" got a sturdier serif that reads better from a distance.',
 'No palco, a identidade ganha movimento em três telões, pensados como um conjunto: flores, luas e faixas de estrelas passam de uma tela para a outra, das chamadas de cada artista ao encerramento.': 'On stage, the identity comes to life on three screens designed as a set: flowers, moons and bands of stars pass from one screen to the next, from the announcements for each artist to the closing.',
 'Animação da nova marca do Festival de Natal: o desenho vetorial das letras visto de perto, que se preenche de azul e dourado até formar a logo com a faixa 5 anos': 'Animation of the new Festival de Natal logo: the vector outlines of the letters seen up close, filling with blue and gold until they form the logo with the 5 anos ribbon',
+
 
 # ---------- idioma ----------
 "Idioma": "Language",

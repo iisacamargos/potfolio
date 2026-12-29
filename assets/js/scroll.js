@@ -1,3 +1,11 @@
+/* Endereços sem .html: links antigos continuam abrindo, e o final some da
+   barra de endereço. O GitHub Pages já serve a mesma página sem o .html. */
+(() => {
+  if (location.protocol !== "https:" || !/\.html$/.test(location.pathname)) return;
+  const path = location.pathname.replace(/(\/)index\.html$|\.html$/, "$1");
+  history.replaceState(history.state, "", path + location.search + location.hash);
+})();
+
 /* Rolagem suave com Lenis. Âncoras internas também deslizam até a seção,
    descontando a altura do topo fixo. Desligado para quem pede menos movimento. */
 (() => {

@@ -129,14 +129,14 @@ def main():
     for s in SLUGS:
         p = f'{ROOT}/projetos/{s}.html'
         h = clean(open(p).read())
-        pt_url, en_url = f'{BASE}/projetos/{s}.html', f'{BASE}/en/projects/{s}.html'
-        open(p, 'w').write(decorate(h, 'pt', f'{s}.html', f'../en/projects/{s}.html', pt_url, en_url))
+        pt_url, en_url = f'{BASE}/projetos/{s}', f'{BASE}/en/projects/{s}'
+        open(p, 'w').write(decorate(h, 'pt', f'{s}', f'../en/projects/{s}', pt_url, en_url))
         en = common_en(h)
         en = en.replace('../assets/', '../../assets/').replace('"../favicon.ico"', '"../../favicon.ico"')
-        en = decorate(en, 'en', f'../../projetos/{s}.html', f'{s}.html', pt_url, en_url)
+        en = decorate(en, 'en', f'../../projetos/{s}', f'{s}', pt_url, en_url)
         open(f'{ROOT}/en/projects/{s}.html', 'w').write(en)
     # sitemap com as duas línguas
-    urls = [('', 'en/')] + [(f'projetos/{s}.html', f'en/projects/{s}.html') for s in SLUGS if s not in HIDDEN]
+    urls = [('', 'en/')] + [(f'projetos/{s}', f'en/projects/{s}') for s in SLUGS if s not in HIDDEN]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for a, b in urls:
