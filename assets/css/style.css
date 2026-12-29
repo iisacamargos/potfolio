@@ -1437,6 +1437,15 @@ a.is-case:hover strong {
   pointer-events: none;
 }
 
+/* card com vídeo de fundo branco: o branco some na cor da página */
+.work-tile--alpha {
+  background: var(--bg);
+}
+
+.work-tile--alpha .work-media {
+  mix-blend-mode: multiply;
+}
+
 /* destaque: largura toda, formato panorâmico */
 .work-tile--feature {
   grid-column: 1 / -1;

@@ -194,7 +194,7 @@ h+=img('novo-traco/nt-stories.jpg',1920,1133,'Dois stories de shows com data, no
 h+=vid('novo-traco-agenda',1920,1080,'Post animado da agenda de fevereiro de 2026 da Novo Traço com traço laranja, mostrado no feed do Instagram')
 h+=img('novo-traco/nt-ecobag.jpg',1920,1280,'Pessoa caminhando com ecobag azul estampada com a assinatura manuscrita Novo Traço e as palavras Arte, Música, Emoção, Alegria')
 h+=sec('Resultado','''<p>O sistema hoje sustenta toda a comunicação do grupo, dos eventos ao digital, e cada novo projeto nasce dentro dele. Como diretora de arte, coordeno um time de três designers e desenvolvo os manuais e guidelines que mantêm a marca consistente entre equipes e parceiros.</p>''')
-h+=foot('nt-sessions','NT Sessions')
+h+=foot('orquestra-novo-traco','Orquestra Novo Traço')
 open('projetos/novo-traco.html','w').write(h)
 
 
@@ -217,7 +217,7 @@ h+=grid([('novo-traco/orq-moletom-branco.jpg',1920,1080,'Moletom branco com o s�
 h+=img('novo-traco/orq-foto.jpg',1920,1193,'Músico de moletom preto com o símbolo ONT nas costas, em um ensaio com violino')
 h+=vid('orquestra-logo',1920,1080,'Animação do símbolo ONT sendo traçado à mão e formando a assinatura orquestra Novo traço')
 h+=sec('No ecossistema','<p>A Orquestra é uma das submarcas do grupo <a class="link" href="novo-traco">Novo Traço</a>. O traço feito à mão permanece como elemento central no logotipo, no símbolo e nas aplicações, o que garante a unidade com o resto do grupo e preserva o caráter autoral da marca.</p>')
-h+=foot('nt-records','NT Records')
+h+=foot('nt-sessions','NT Sessions')
 open('projetos/orquestra-novo-traco.html','w').write(h)
 
 # ============ NT RECORDS ============
@@ -304,7 +304,7 @@ h+=sec('Ouça e assista','''<p>As sessões estão nas plataformas de música e n
           </div>
         </div>''',cls='section-body')
 h+=sec('No ecossistema','<p>O NT Sessions é um projeto da <a class="link" href="novo-traco">Novo Traço</a> com a <a class="link" href="orquestra-novo-traco">Orquestra Novo Traço</a>. Herda as cores, a Univers e o traço feito à mão do sistema, e os coloca a serviço de um encontro: o erudito e a rua no mesmo palco.</p>')
-h+=foot('orquestra-novo-traco','Orquestra Novo Traço')
+h+=foot('nt-records','NT Records')
 open('projetos/nt-sessions.html','w').write(h)
 
 # ============ LATINJAZZ ============
