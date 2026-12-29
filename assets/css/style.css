@@ -1995,13 +1995,18 @@ a.is-case:hover strong {
 
 /* ==========================================================
    Telas largas
-   A disposição é a mesma do notebook; a página inteira ganha escala
-   (texto, imagens e espaços) para ocupar mais as laterais.
+   A disposição é a mesma do notebook; a página inteira ganha um pouco de
+   escala. Dois limites: cerca de 60% da tela num ultra-wide (perto dos
+   1920px dos vídeos, para não perder nitidez) e um vídeo 16:9 sempre
+   inteiro na altura da janela, abaixo do menu.
    ========================================================== */
 
 @media (min-width: 1800px) {
   :root {
-    --zoom: 1.04;
+    --zoom: 1;
+    /* largura em que um 16:9 cabe na janela, descontando o menu fixo */
+    --bleed-max: clamp(1280px, calc((100svh / var(--zoom) - 72px) * 16 / 9), 1728px);
+    --max: var(--bleed-max);
   }
 
   .topbar,
@@ -2020,33 +2025,27 @@ a.is-case:hover strong {
   }
 }
 
-@media (min-width: 1920px) {
-  :root {
-    --zoom: 1.11;
-  }
-}
-
 @media (min-width: 2200px) {
   :root {
-    --zoom: 1.17;
+    --zoom: 1.05;
   }
 }
 
 @media (min-width: 2560px) {
   :root {
-    --zoom: 1.25;
+    --zoom: 1.1;
   }
 }
 
 @media (min-width: 3000px) {
   :root {
-    --zoom: 1.32;
+    --zoom: 1.15;
   }
 }
 
 @media (min-width: 3400px) {
   :root {
-    --zoom: 1.4;
+    --zoom: 1.19;
   }
 }
 
