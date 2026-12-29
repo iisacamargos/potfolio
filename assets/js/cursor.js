@@ -18,17 +18,59 @@
   let cx = 0;
   let cy = 0;
   let visible = false;
+  let raf = 0;
+  let last = 0;
+
+  const show = () => {
+    cx = x;
+    cy = y;
+    visible = true;
+    cursor.classList.add("is-visible");
+  };
+
+  // mesma velocidade em telas de 60 e 120 Hz; para quando alcança o mouse
+  const ease = reduceMotion ? 1 : 0.22;
+  const tick = (now) => {
+    const k = 1 - Math.pow(1 - ease, Math.min(now - last, 100) / (1000 / 60));
+    last = now;
+    cx += (x - cx) * k;
+    cy += (y - cy) * k;
+    const there = Math.abs(x - cx) < 0.1 && Math.abs(y - cy) < 0.1;
+    if (there) {
+      cx = x;
+      cy = y;
+    }
+    cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    raf = there ? 0 : requestAnimationFrame(tick);
+  };
+  const wake = () => {
+    if (raf) return;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  };
 
   window.addEventListener("mousemove", (e) => {
     x = e.clientX;
     y = e.clientY;
-    if (!visible) {
-      cx = x;
-      cy = y;
-      visible = true;
-      cursor.classList.add("is-visible");
-    }
+    if (!visible) show();
+    wake();
   }, { passive: true });
+
+  // ao trocar de página, o cursor continua de onde estava em vez de sumir
+  try {
+    const at = JSON.parse(sessionStorage.getItem("cursor") || "null");
+    sessionStorage.removeItem("cursor");
+    if (at) {
+      [x, y] = at;
+      show();
+      wake();
+    }
+  } catch (e) {}
+  window.addEventListener("pagehide", () => {
+    try {
+      if (visible) sessionStorage.setItem("cursor", JSON.stringify([x, y]));
+    } catch (e) {}
+  });
 
   document.addEventListener("mouseleave", () => {
     visible = false;
@@ -45,13 +87,4 @@
     cursor.classList.toggle("is-label", Boolean(text));
     cursor.classList.toggle("is-link", Boolean(target) && !text);
   });
-
-  const ease = reduceMotion ? 1 : 0.22;
-  const tick = () => {
-    cx += (x - cx) * ease;
-    cy += (y - cy) * ease;
-    cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-    requestAnimationFrame(tick);
-  };
-  tick();
 })();
