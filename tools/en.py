@@ -505,8 +505,6 @@ EN = {
 "Posts da Zouti passando em sequência: parcelamento, taxas, app de vendas, área de membros, reembolsos, pixel, integrações e métricas": "Zouti posts scrolling by: installments, fees, sales app, members area, refunds, pixel, integrations and metrics",
 
 # ---------- NATAL EQUATORIAL ----------
-'A estrutura foi mantida: a estrela no pingo do i, o arco que separa as duas linhas e a composição empilhada. O desenho das letras mudou. "festival" ganhou peso, e "Natal" trocou os traços finos e o ornamento do N por uma serifa mais sólida, que se lê melhor de longe e em tamanho pequeno.': 'The structure stayed: the star dotting the i, the arc separating the two lines and the stacked composition. The lettering changed. "festival" gained weight, and "Natal" swapped the thin strokes and the ornament on the N for a sturdier serif that reads better from a distance and at small sizes.',
-'A marca já existia. A edição de 5 anos foi a ocasião para redesenhá-la e construir um universo visual em torno dela.': 'The brand already existed. The 5-year edition was the occasion to redraw it and build a visual world around it.',
 'Azul Médio': 'Medium Blue',
 'Banda tocando diante do telão azul com a nova marca, luas e flores amarelas': 'Band playing in front of the blue screen with the new logo, moons and yellow flowers',
 'Banda tocando diante do telão com flores em coral e amarelo sobre azul': 'Band playing in front of the screen with coral and yellow flowers on blue',
@@ -515,7 +513,6 @@ EN = {
 'Em dezembro de 2026, a marca ocupou a testeira, os telões e a boca de cena na Praça Maria Aragão.': 'In December 2026, the brand took over the stage header, the screens and the stage front at Praça Maria Aragão.',
 'Fogos de artifício sobre o palco do festival durante o show de Geraldo Azevedo, com a testeira azul e amarela e estrelas luminosas': "Fireworks over the festival stage during Geraldo Azevedo's concert, with the blue and yellow header and glowing stars",
 'Fora da tela, os mesmos elementos viram volume. As estrelas se acendem, as flores sobem pelas laterais e o casario vira cenário para fotos, ao lado de painéis com versos dos artistas.': "Off screen, the same elements take on volume. The stars light up, the flowers climb the sides and the townhouses become a photo backdrop, next to panels with the artists' lyrics.",
-'O Festival de Natal Equatorial acontece desde 2022 na Praça Maria Aragão, em São Luís, com shows gratuitos que reúnem artistas nacionais e maranhenses. Em 2026, nos dias 18 e 19 de dezembro, chegou à quinta edição.': 'Festival de Natal Equatorial has taken place since 2022 at Praça Maria Aragão, in São Luís, Brazil, with free concerts that bring together artists from Maranhão and across the country. On December 18 and 19, 2026, it reached its fifth edition.',
 'O redesign da marca de um festival de música gratuito em São Luís, feito para a edição especial de 5 anos.': 'The brand redesign of a free music festival in São Luís, Brazil, made for its special 5-year edition.',
 'Orquestra e coro no palco diante do telão com luas, estrelas e a assinatura da Equatorial': 'Orchestra and choir on stage in front of the screen with moons, stars and the Equatorial logo',
 'Orquestra e maestro no palco, com a nova marca no telão ao fundo': 'Orchestra and conductor on stage, with the new logo on the screen behind them',
@@ -528,7 +525,6 @@ EN = {
 'Redesign de marca, identidade visual, telões e cenografia': 'Brand redesign, visual identity, stage screens and set design',
 'São Luís, MA': 'São Luís, Brazil',
 'Telões': 'Stage screens',
-'Uma faixa com "5 anos" completa a assinatura comemorativa e pode sair quando a edição passar.': 'A ribbon reading "5 anos" (5 years) completes the commemorative logo and can come off once the edition is over.',
 'Redesign da marca do Festival de Natal Equatorial para a edição especial de 5 anos, em São Luís do Maranhão: logo, identidade visual, telões e cenografia. Projeto de Isadora Camargo.': 'Brand redesign of Festival de Natal Equatorial for its special 5-year edition in São Luís, Brazil: logo, visual identity, stage screens and set design. A project by Isadora Camargo.',
 'redesign, identidade visual, festival, música, Natal, São Luís, motion, cenografia': 'redesign, visual identity, festival, music, Christmas, São Luís, motion, set design',
 'Festival de Natal Equatorial — Identidade visual': 'Festival de Natal Equatorial — Visual identity',
@@ -543,7 +539,6 @@ EN = {
 'Nova marca do Festival de Natal em azul e dourado, com a faixa 5 anos': 'New Festival de Natal logo in blue and gold, with the 5-year ribbon',
 'Os três telões do palco lado a lado: a animação das flores e luas atravessa os painéis laterais e o telão central, que termina na marca Festival de Natal 5 anos': 'The three stage screens side by side: the animation of flowers and moons crosses the side panels and the main screen, which ends on the Festival de Natal 5-year logo',
 'Animação do telão do Festival de Natal: flores, luas e estrelas sobre azul, até a marca de 5 anos aparecer': 'Festival de Natal stage screen animation: flowers, moons and stars on blue, until the 5-year logo appears',
-'No palco, a identidade ganha movimento em três telões: um central e um painel vertical de cada lado. A animação foi pensada para o conjunto, com flores, luas e faixas de estrelas que passam de uma tela para a outra. No centro, ela termina na marca. Nas laterais, numa árvore de Natal sobre o casario. A mesma lógica vale para a noite inteira, das chamadas de cada artista ao encerramento.': 'On stage, the identity moves across three screens: a main one and a vertical panel on each side. The animation was designed for the set, with flowers, moons and bands of stars passing from one screen to the next. In the center, it ends on the logo. On the sides, on a Christmas tree over the townhouses. The same logic runs through the whole night, from the announcements for each artist to the closing.',
 
 'Nas redes, a identidade apresenta a história do festival. Um Reels relembra quem já subiu ao palco, e cada ano ganha a sua combinação de estrela, lua e flores. As artes de divulgação apresentam cada atração na moldura de sóis e estrelas.': "On social media, the identity tells the festival's story. A Reel looks back at who has played on its stage, and each year gets its own mix of star, moon and flowers. The announcement posts present each act inside the frame of suns and stars.",
 
@@ -575,7 +570,6 @@ EN = {
 'Amarelo': 'Yellow',
 'Vermelho': 'Red',
 
-'O desafio do redesign era deixar a marca mais regional, com mais cara de festival e um logo mais legível, sem perder a identidade da patrocinadora, a Equatorial.': 'The challenge of the redesign was to make the brand more regional, with more of a festival feel and a more legible logo, without losing the identity of the sponsor, Equatorial.',
 
 'A regionalidade veio da arquitetura. O Maranhão tem uma herança colonial muito forte, com casarões cobertos de azulejos portugueses, e foi daí que a identidade partiu.': 'The regional character came from the architecture. Maranhão has a very strong colonial heritage, with old mansions covered in Portuguese tiles, and that is where the identity started.',
 'O azul continuou bem forte, porque é o tom da Equatorial. Amarelo, vermelho e laranja entram como luz.': "Blue stayed very strong, because it is Equatorial's color. Yellow, red and orange come in as light.",
@@ -587,6 +581,11 @@ EN = {
 
 'Arte de divulgação dos Gilsons: foto do trio em moldura azul de sóis e estrelas, faixa laranja com o nome, a data 18/12 e a marca do festival em azul sobre amarelo': 'Announcement post for Gilsons: a photo of the trio in a blue frame of suns and stars, an orange band with the name, the date December 18 and the festival logo in blue on yellow',
 'Arte de divulgação de Roberta Sá: retrato em moldura azul de sóis e estrelas, faixa coral com o nome, a data 18/12 e a marca do festival em branco sobre azul': 'Announcement post for Roberta Sá: a portrait in a blue frame of suns and stars, a coral band with the name, the date December 18 and the festival logo in white on blue',
+
+'Desde 2022, o festival reúne artistas nacionais e maranhenses na Praça Maria Aragão. Aos 5 anos, a marca precisava ficar mais regional, mais legível e com mais cara de festival, sem perder a identidade da patrocinadora, a Equatorial.': 'Since 2022, the festival has brought national and Maranhão artists to Praça Maria Aragão. At 5 years old, the brand needed to feel more regional, more legible and more like a festival, without losing the identity of its sponsor, Equatorial.',
+'A estrutura foi mantida: a estrela no pingo do i, o arco e a composição empilhada. "festival" ganhou peso, e "Natal", uma serifa mais sólida, que se lê melhor de longe.': 'The structure stayed: the star over the i, the arc and the stacked composition. "festival" gained weight, and "Natal" got a sturdier serif that reads better from a distance.',
+'No palco, a identidade ganha movimento em três telões, pensados como um conjunto: flores, luas e faixas de estrelas passam de uma tela para a outra, das chamadas de cada artista ao encerramento.': 'On stage, the identity comes to life on three screens designed as a set: flowers, moons and bands of stars pass from one screen to the next, from the announcements for each artist to the closing.',
+'Animação da nova marca do Festival de Natal: o desenho vetorial das letras visto de perto, que se preenche de azul e dourado até formar a logo com a faixa 5 anos': 'Animation of the new Festival de Natal logo: the vector outlines of the letters seen up close, filling with blue and gold until they form the logo with the 5 anos ribbon',
 
 # ---------- idioma ----------
 "Idioma": "Language",
