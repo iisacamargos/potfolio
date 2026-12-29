@@ -18,7 +18,7 @@ def head(slug,title,desc,ogimg,ogw,ogh,ogalt,keywords,fonts=''):
   <title>{title} — Isadora Camargo</title>
   <meta name="description" content="{desc}">
   <meta name="author" content="Isadora Camargo">
-  <meta name="theme-color" content="#e8e4dc">
+  <meta name="theme-color" content="#f6f4ef">
   <link rel="canonical" href="{BASE}/projetos/{slug}.html">
 
   <meta property="og:type" content="website">
