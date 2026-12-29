@@ -1907,6 +1907,25 @@ a.is-case:hover strong {
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ---------- Passagem entre páginas ---------- */
+
+/* A página atual se dissolve na próxima e o topo fica parado no lugar.
+   Navegadores sem suporte trocam de página normalmente. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .topbar {
+    view-transition-name: topbar;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.35s;
+  }
+}
+
 /* ---------- Entrada da página (só com JS e sem movimento reduzido) ---------- */
 
 /* a máscara tem folga embaixo para não cortar descendentes (g, j, p, ç) */
@@ -1929,18 +1948,10 @@ a.is-case:hover strong {
   from { opacity: 0; transform: translateY(18px); }
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .js .line > span {
     animation: rise 1.15s var(--ease-out) both;
     animation-delay: calc(0.12s + var(--i, 0) * 0.1s);
-  }
-
-  .js .topbar {
-    animation: fade-in 0.9s ease both;
   }
 
   .js .hero-meta,
