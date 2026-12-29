@@ -440,7 +440,6 @@ h+=vid('natal-teloes-encerramento',1920,606,'Três telões no encerramento: no c
 h+=sec('Identidade','''<p>A regionalidade veio da arquitetura. O Maranhão tem uma herança colonial muito forte, com casarões cobertos de azulejos portugueses, e foi daí que a identidade partiu.</p>
         <p>O azul continuou bem forte, porque é o tom da Equatorial. Amarelo, vermelho e laranja entram como luz.</p>
         <p>Ornamentos, arabescos, flores locais e texturas dão a cara de festival, ao lado de luas, sóis e estrelas de oito pontas.</p>''')
-h+=vid('natal-cartazes',1920,1080,'Cartazes do Festival de Natal: as artes passam em sequência, com a marca de 5 anos, flores, estrelas e versos dos Gilsons, Roberta Sá, Geraldo Azevedo e Raíz Tribal',cls='media--alpha')
 h+=colors('marca Festival de Natal',[
  dict(name='Azul Royal',hex='0C18A8',cmyk='100 89 16 2'),
  dict(name='Azul Noite',hex='171472',cmyk='100 94 29 29'),
