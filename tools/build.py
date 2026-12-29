@@ -6,6 +6,15 @@ sys.path.insert(0, HERE)
 os.chdir(os.path.dirname(HERE))
 from ds import *
 BASE='https://isadoracamargo.com.br'
+# Microsoft Clarity (mapas de calor e gravações de visita): vai em todas as páginas
+CLARITY='''  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "100stxkqfuo");
+  </script>
+'''
 def head(slug,title,desc,ogimg,ogw,ogh,ogalt,keywords,fonts=''):
     ld=[{"@context":"https://schema.org","@type":"CreativeWork","name":title+" — Identidade visual","headline":title+" — Identidade visual","description":desc,"image":f"{BASE}/{ogimg}","url":f"{BASE}/projetos/{slug}","inLanguage":"pt-BR","creator":{"@type":"Person","name":"Isadora Camargo","url":BASE+"/"},"keywords":keywords,"genre":"Identidade visual"},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Isadora Camargo","item":BASE+"/"},{"@type":"ListItem","position":2,"name":title,"item":f"{BASE}/projetos/{slug}"}]}]
@@ -47,7 +56,7 @@ def head(slug,title,desc,ogimg,ogw,ogh,ogalt,keywords,fonts=''):
   <script type="application/ld+json">
 {json.dumps(ld,ensure_ascii=False,indent=2)}
   </script>
-</head>
+{CLARITY}</head>
 <body>
 
   <header class="topbar">
