@@ -1821,6 +1821,17 @@ a.is-case:hover strong {
   }
 }
 
+/* Logo animada com fundo transparente: o vídeo tem fundo branco puro e a
+   mesclagem faz o branco sumir na cor da página. Fica na figure, e não no
+   vídeo, para valer também durante o fade de entrada. */
+.media--alpha {
+  mix-blend-mode: multiply;
+}
+
+.media--alpha video {
+  background: none;
+}
+
 /* Símbolos com o significado ao lado */
 .sym {
   margin: 32px 0 0;
