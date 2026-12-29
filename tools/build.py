@@ -217,7 +217,7 @@ h+=grid([('novo-traco/orq-moletom-branco.jpg',1920,1080,'Moletom branco com o s�
 h+=img('novo-traco/orq-foto.jpg',1920,1193,'Músico de moletom preto com o símbolo ONT nas costas, em um ensaio com violino')
 h+=vid('orquestra-logo',1920,1080,'Animação do símbolo ONT sendo traçado à mão e formando a assinatura orquestra Novo traço')
 h+=sec('No ecossistema','<p>A Orquestra é uma das submarcas do grupo <a class="link" href="novo-traco">Novo Traço</a>. O traço feito à mão permanece como elemento central no logotipo, no símbolo e nas aplicações, o que garante a unidade com o resto do grupo e preserva o caráter autoral da marca.</p>')
-h+=foot('nt-sessions','NT Sessions')
+h+=foot('nt-records','NT Records')
 open('projetos/orquestra-novo-traco.html','w').write(h)
 
 # ============ NT RECORDS ============
@@ -254,7 +254,7 @@ h+='''
     </figure>
 '''
 h+=sec('No ecossistema','<p>A NT Records é a submarca do grupo <a class="link" href="novo-traco">Novo Traço</a> dedicada a lançar e manter vivo o catálogo dos artistas. Ela herda o traço do grupo e o assina com "by Novo Traço", mas tem voz própria, mais urbana e mais institucional ao mesmo tempo.</p>')
-h+=foot('anju-mace','ANJU MACE')
+h+=foot('nt-sessions','NT Sessions')
 open('projetos/nt-records.html','w').write(h)
 
 
@@ -304,7 +304,7 @@ h+=sec('Ouça e assista','''<p>As sessões estão nas plataformas de música e n
           </div>
         </div>''',cls='section-body')
 h+=sec('No ecossistema','<p>O NT Sessions é um projeto da <a class="link" href="novo-traco">Novo Traço</a> com a <a class="link" href="orquestra-novo-traco">Orquestra Novo Traço</a>. Herda as cores, a Univers e o traço feito à mão do sistema, e os coloca a serviço de um encontro: o erudito e a rua no mesmo palco.</p>')
-h+=foot('nt-records','NT Records')
+h+=foot('anju-mace','ANJU MACE')
 open('projetos/nt-sessions.html','w').write(h)
 
 # ============ LATINJAZZ ============
@@ -390,7 +390,7 @@ h+=sec('Resultado','''<div class="results">
           <div><span class="result-num">R$ 30 mi</span><span class="caps">faturamento do lançamento</span></div>
         </div>
         <div class="prose"><p>A marca e o sistema visual sustentaram um lançamento que faturou R$ 30 milhões, com um time interno de três pessoas e designers freelancers sob a minha liderança.</p></div>''',cls='section-body')
-h+=foot('festival-de-natal-equatorial','Festival de Natal Equatorial')
+h+=foot('novo-traco','Novo Traço')
 open('projetos/funnel-builder.html','w').write(h)
 
 # ============ ZOUTI ============
@@ -473,7 +473,7 @@ h+=sec('Time','''<dl class="time">
           <div><dt>Edição de vídeo</dt><dd>Mose</dd></div>
           <div><dt>Design</dt><dd>Felipe Foster<br>Fernando Torres</dd></div>
         </dl>''')
-h+=foot('novo-traco','Novo Traço')
+h+=foot('zouti','Zouti')
 open('projetos/festival-de-natal-equatorial.html','w').write(h)
 
 # versão em inglês + seletor de idioma
