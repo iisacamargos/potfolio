@@ -1,16 +1,16 @@
 /* ==========================================================
    Isadora Camargo — Portfólio
-   Mesmo sistema visual do currículo: fundo areia, grotesca
+   Mesmo sistema visual do currículo: fundo branco quente, grotesca
    bold para títulos, mono para texto corrido, seções numeradas.
    ========================================================== */
 
 :root {
-  --bg: #e8e4dc;
-  --bg-alt: #dfdad0;
+  --bg: #f6f4ef;
+  --bg-alt: #eeebe4;
   --ink: #1a1a1a;
   --ink-soft: #5c5952;
-  --line: #c4beb2;
-  --placeholder: #d3cdc1;
+  --line: #cfcac0;
+  --placeholder: #e2ded5;
 
   --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
