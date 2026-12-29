@@ -2330,14 +2330,14 @@ picture {
 
 /* Grão fino, de um pixel, sobre todas as páginas. A camada passa um ladrilho
    (256px) de cada lado da tela e muda de posição 16 vezes por segundo: só
-   desloca uma camada pronta, sem redesenhar a página nem bloquear cliques. */
+   desloca uma camada pronta, sem redesenhar a página nem bloquear cliques.
+   A transparência (7%) está dentro do PNG: com opacity no CSS, a rolagem pesa. */
 body::after {
   content: "";
   position: fixed;
   inset: -256px;
   z-index: 90;
   background: url("../img/ruido.png") 0 0 / 256px 256px;
-  opacity: 0.07;
   pointer-events: none;
 }
 
