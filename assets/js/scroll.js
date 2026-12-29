@@ -22,9 +22,57 @@
     const target = document.querySelector(url.hash);
     if (!target) return;
     e.preventDefault();
-    lenis.scrollTo(target, { offset: -(topbar ? topbar.offsetHeight : 0) });
+    // sai e chega devagar, mesmo em trechos longos
+    lenis.scrollTo(target, {
+      offset: -(topbar ? topbar.offsetHeight : 0),
+      duration: 1.2,
+      easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+    });
     history.pushState(null, "", url.hash);
   });
+})();
+
+/* Antecipa o que vem a seguir: imagens e vídeos começam a carregar cerca de
+   duas telas antes de aparecer, sempre no arquivo original, para já estarem
+   prontos na hora. Com economia de dados ligada, cada um espera a sua vez. */
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      io.unobserve(target);
+      if (target.tagName === "VIDEO") target.preload = "auto";
+      else target.loading = "eager";
+    });
+  }, { rootMargin: "200% 0px" });
+  document.querySelectorAll('main img[loading="lazy"]').forEach((el) => io.observe(el));
+  if (!still) document.querySelectorAll('video.autoplay[preload="none"]').forEach((el) => io.observe(el));
+})();
+
+/* Entre páginas: o navegador busca a próxima página quando o mouse ou o dedo
+   chega no link, e o clique abre sem espera. Onde não há suporte, nada muda. */
+(() => {
+  if (!(HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules"))) return;
+  const rules = document.createElement("script");
+  rules.type = "speculationrules";
+  rules.textContent = JSON.stringify({
+    prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }],
+  });
+  document.head.appendChild(rules);
+})();
+
+/* O carrossel da Zouti só anda quando está na tela. */
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      target.style.animationPlayState = isIntersecting ? "" : "paused";
+    });
+  }, { rootMargin: "20% 0px" });
+  document.querySelectorAll(".marquee-track").forEach((el) => io.observe(el));
 })();
 
 /* Vídeos: rodam sempre que qualquer parte deles está na tela. O navegador pode
@@ -151,10 +199,21 @@
   const io = new IntersectionObserver((entries) => {
     entries.forEach(({ target, isIntersecting }) => {
       if (!isIntersecting) return;
-      target.classList.add("is-in");
       io.unobserve(target);
+      ready(target).then(() => target.classList.add("is-in"));
     });
   }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+
+  // a imagem só entra depois de pronta, para não surgir pela metade;
+  // em rede lenta, a espera acaba em 1,2 s
+  const ready = (el) => {
+    const img = el.matches(".rv-media, .rv-tile") && el.querySelector("img");
+    if (!img || (img.complete && img.naturalWidth)) return Promise.resolve();
+    return Promise.race([
+      img.decode().catch(() => {}),
+      new Promise((done) => setTimeout(done, 1200)),
+    ]);
+  };
 
   // atraso em cascata para elementos lado a lado (mesma linha visual)
   const cascade = (el, step) => {

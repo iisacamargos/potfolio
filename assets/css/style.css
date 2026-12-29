@@ -1,16 +1,16 @@
 /* ==========================================================
    Isadora Camargo — Portfólio
-   Mesmo sistema visual do currículo: fundo areia, grotesca
+   Mesmo sistema visual do currículo: fundo branco quente, grotesca
    bold para títulos, mono para texto corrido, seções numeradas.
    ========================================================== */
 
 :root {
-  --bg: #e8e4dc;
-  --bg-alt: #dfdad0;
+  --bg: #f6f4ef;
+  --bg-alt: #eeebe4;
   --ink: #1a1a1a;
   --ink-soft: #5c5952;
-  --line: #c4beb2;
-  --placeholder: #d3cdc1;
+  --line: #cfcac0;
+  --placeholder: #e2ded5;
 
   --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -2058,6 +2058,25 @@ a.is-case:hover strong {
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ---------- Passagem entre páginas ---------- */
+
+/* A página atual se dissolve na próxima e o topo fica parado no lugar.
+   Navegadores sem suporte trocam de página normalmente. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .topbar {
+    view-transition-name: topbar;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.35s;
+  }
+}
+
 /* ---------- Entrada da página (só com JS e sem movimento reduzido) ---------- */
 
 /* a máscara tem folga embaixo para não cortar descendentes (g, j, p, ç) */
@@ -2080,18 +2099,10 @@ a.is-case:hover strong {
   from { opacity: 0; transform: translateY(18px); }
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .js .line > span {
     animation: rise 1.15s var(--ease-out) both;
     animation-delay: calc(0.12s + var(--i, 0) * 0.1s);
-  }
-
-  .js .topbar {
-    animation: fade-in 0.9s ease both;
   }
 
   .js .hero-meta,
