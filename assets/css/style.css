@@ -704,7 +704,8 @@ a.is-case:hover strong {
 
 .results {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* um número só ocupa a linha; com mais, dividem o espaço sem apertar */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 24px;
   margin: 0 0 32px;
 }
@@ -716,6 +717,7 @@ a.is-case:hover strong {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.05;
+  white-space: nowrap;
 }
 
 .case-next {
@@ -1397,7 +1399,9 @@ a.is-case:hover strong {
 }
 
 @media (max-width: 600px) {
-  .cs.cs {
+  .cs.cs,
+  .cs.cs:has(> :nth-child(5):last-child),
+  .cs.cs:has(> :nth-child(6):last-child) {
     --cols: 2;
     --gap: 16px;
   }
@@ -1849,7 +1853,6 @@ a.is-case:hover strong {
 .media--logo {
   aspect-ratio: 2 / 1;
   overflow: hidden;
-  background: var(--bg);
 }
 
 .media--logo video {
