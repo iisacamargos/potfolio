@@ -17,12 +17,15 @@
   --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
+  /* Uma largura só: linhas, textos, imagens, vídeos e controles começam e
+     terminam nas mesmas colunas. Em telas largas ela cresce: ver "Telas largas" */
   --gutter: clamp(16px, 4vw, 48px);
-  --max: 1320px;
-  /* Largura máxima das imagens sangradas: tela de um MacBook Pro 16" */
-  --bleed-max: 1728px;
-  --col-label: minmax(0, 1fr);
-  --col-content: minmax(0, 2fr);
+  --content: 1224px;
+  --max: calc(var(--content) + 2 * var(--gutter));
+  /* Grid único: 12 colunas. As linhas fortes são os quartos (1, 4, 7 e 10):
+     título na 1, texto na 7, fichas nos quartos */
+  --grid: repeat(12, minmax(0, 1fr));
+  --gap: 24px;
 }
 
 *,
@@ -125,8 +128,16 @@ html.lenis body {
 
 .section-grid {
   display: grid;
-  grid-template-columns: 56px var(--col-label) var(--col-content);
-  gap: 0 24px;
+  grid-template-columns: var(--grid);
+  gap: 0 var(--gap);
+}
+
+.section-grid > .section-title {
+  grid-column: 2 / 7;
+}
+
+.section-grid > .section-body {
+  grid-column: 7 / -1;
 }
 
 .section-num {
@@ -178,8 +189,8 @@ html.lenis body {
 
 .hero {
   display: grid;
-  grid-template-columns: var(--col-label) var(--col-content);
-  gap: 32px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px var(--gap);
   padding: 64px 0 56px;
 }
 
@@ -405,17 +416,6 @@ html.lenis body {
 .media img {
   width: 100%;
   background: var(--placeholder);
-}
-
-/* Imagem sangrada: ocupa a largura inteira da tela, fora da coluna */
-.bleed,
-.media--bleed {
-  width: min(100vw, var(--bleed-max));
-  margin-left: calc(50% - min(50vw, var(--bleed-max) / 2));
-}
-
-.media--bleed figcaption {
-  padding: 0 var(--gutter);
 }
 
 /* Respiro antes da linha que abre um novo capítulo depois de imagens */
@@ -1049,7 +1049,8 @@ a.is-case:hover strong {
   gap: 16px;
   padding-top: 20px;
   padding-bottom: 32px;
-  border-top: 1px solid var(--line);
+  /* linha na mesma largura do conteúdo, sem entrar na margem */
+  background: linear-gradient(var(--line), var(--line)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1060,6 +1061,10 @@ a.is-case:hover strong {
 @media (max-width: 900px) {
   .section-grid {
     grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .section-grid > .section-title {
+    grid-column: 2;
   }
 
   .section-grid > .section-body,
@@ -1160,8 +1165,6 @@ a.is-case:hover strong {
 .media-grid,
 .media-grid--3 {
   gap: 0;
-  width: min(100vw, var(--bleed-max));
-  margin-left: calc(50% - min(50vw, var(--bleed-max) / 2));
 }
 
 /* um bloco de imagem logo depois de outro: sem vão */
@@ -1190,6 +1193,7 @@ a.is-case:hover strong {
 
 .ds {
   padding: clamp(40px, 5vw, 80px) 0;
+  container-type: inline-size;
 }
 
 .ds-head {
@@ -1205,20 +1209,36 @@ a.is-case:hover strong {
 
 .cs {
   display: grid;
-  grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
-  gap: 32px clamp(16px, 2vw, 32px);
+  /* sempre em cima do grid: quartos; com 5 ou 6 cores, sextos */
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 32px var(--gap);
   margin: 0;
   padding: clamp(18px, 2vw, 28px) 0 0;
   list-style: none;
+}
+
+.cs {
+  --cols: 4;
+}
+
+.cs:has(> :nth-child(5):last-child),
+.cs:has(> :nth-child(6):last-child) {
+  --cols: 6;
 }
 
 .cs-item {
   min-width: 0;
 }
 
+/* número ímpar de cores: a primeira ocupa duas colunas e a linha fecha */
+.cs-item:first-child:nth-last-child(odd) {
+  grid-column: span 2;
+}
+
 .cs-chip {
   position: relative;
-  aspect-ratio: 3 / 4;
+  /* mesma altura para todas, inclusive a dupla: 4/3 da coluna simples */
+  height: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols) * 1.333);
   background: var(--c);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
 }
@@ -1282,21 +1302,22 @@ a.is-case:hover strong {
 
 .ts-row {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 64px);
+  grid-template-columns: var(--grid);
+  gap: 24px var(--gap);
   align-items: end;
   padding: clamp(28px, 4vw, 56px) 0;
   border-bottom: 1px solid var(--line);
 }
 
 .ts-spec {
+  grid-column: 1 / 10;
   min-width: 0;
 }
 
 .ts-svg {
   display: block;
   width: auto;
-  max-width: 100%;
+  max-width: 92%;
   height: clamp(36px, 5.6vw, 84px);
   color: var(--ink);
 }
@@ -1310,6 +1331,7 @@ a.is-case:hover strong {
 }
 
 .ts-meta {
+  grid-column: 10 / -1;
   display: grid;
   gap: 10px;
   margin: 0;
@@ -1348,19 +1370,36 @@ a.is-case:hover strong {
 }
 
 @media (max-width: 900px) {
-  .cs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .cs:has(> :nth-child(5):last-child),
+  .cs:has(> :nth-child(6):last-child) {
+    --cols: 3;
   }
 
   .ts-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
+
+  .ts-spec,
+  .ts-meta {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .ts-spec {
+    grid-column: 1 / 9;
+  }
+
+  .ts-meta {
+    grid-column: 9 / -1;
+  }
 }
 
 @media (max-width: 600px) {
-  .cs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .cs.cs {
+    --cols: 2;
+    --gap: 16px;
   }
 }
 
@@ -1375,6 +1414,22 @@ a.is-case:hover strong {
   align-items: baseline;
   padding: 16px 0 20px;
   border-top: 1px solid var(--line);
+}
+
+/* número e título nas mesmas colunas das seções */
+@media (min-width: 901px) {
+  .work-head {
+    grid-template-columns: var(--grid);
+  }
+
+  .work-head .section-title {
+    grid-column: 2 / 7;
+  }
+
+  .work-head .view-toggle {
+    grid-column: 7 / -1;
+    justify-self: end;
+  }
 }
 
 .view-toggle {
@@ -1758,13 +1813,20 @@ a.is-case:hover strong {
 .contact-big {
   display: block;
   width: fit-content;
-  font-size: min(clamp(26px, 3.6vw, 48px), calc((100vw - 2 * var(--gutter)) / 13.6));
+  font-size: min(clamp(26px, 3.6vw, 48px), calc((100vw - 2 * var(--gutter)) / var(--fit, 13.6)));
   white-space: nowrap;
   word-break: normal;
 }
 
 .contact-big + .contact-big {
   margin-top: 0.25em;
+}
+
+/* com o texto na metade direita, a conta é sobre meia tela */
+@media (min-width: 901px) {
+  .contact-big {
+    --fit: 28;
+  }
 }
 
 /* Celulares bem estreitos: o topo aperta um pouco para tudo caber */
@@ -1913,6 +1975,65 @@ a.is-case:hover strong {
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
+  }
+}
+
+/* Texto dos capítulos: vai até a margem direita, sem sobra de coluna */
+.section-body.prose {
+  max-width: none;
+}
+
+.section-body > .prose {
+  max-width: none;
+}
+
+/* Ficha do time: ocupa a coluna de texto inteira, na mesma linha dos parágrafos */
+.section-body > .time {
+  max-width: none;
+}
+
+/* ==========================================================
+   Telas largas
+   A disposição é a mesma do notebook; a coluna passa a ocupar 60% da tela e
+   a página ganha um pouco de escala. Dois limites: 2064px (perto dos 1920px
+   dos vídeos, para não perder nitidez) e a altura da janela, para um vídeo
+   16:9 aparecer inteiro com o menu e os controles.
+   ========================================================== */
+
+@media (min-width: 1800px) {
+  :root {
+    --zoom: 1;
+    --content: calc(clamp(1224px, min(60vw, (100svh - 130px) * 16 / 9), 2064px) / var(--zoom));
+  }
+
+  .topbar,
+  main,
+  .footer {
+    zoom: var(--zoom);
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --zoom: 1.05;
+  }
+}
+
+@media (min-width: 2560px) {
+  :root {
+    --zoom: 1.1;
+  }
+}
+
+@media (min-width: 3000px) {
+  :root {
+    --zoom: 1.15;
+  }
+}
+
+@media (min-width: 3400px) {
+  :root {
+    --zoom: 1.19;
   }
 }
 
@@ -2127,13 +2248,6 @@ picture {
   margin-top: min(1.65vw, 28px);
 }
 
-/* 8 cores no tablet: duas linhas de quatro, sem sobra */
-@media (min-width: 601px) and (max-width: 900px) {
-  .cs:has(> :nth-child(8):last-child) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 /* O texto das seções vai até o fim da linha, em todos os cases */
 .section-body.prose {
   max-width: none;
@@ -2167,10 +2281,8 @@ picture {
 
 /* Vídeo com controles: a barra fica embaixo, sem cobrir a imagem */
 .media--player video {
-  /* vídeo e barra cabem juntos na tela */
-  width: min(100%, calc((100svh - 210px) * 16 / 9));
+  width: 100%;
   height: auto;
-  margin: 0 auto;
   cursor: pointer;
 }
 
@@ -2180,7 +2292,7 @@ picture {
   gap: 12px clamp(14px, 2vw, 28px);
   max-width: var(--max);
   margin: 0 auto;
-  padding: 14px var(--gutter);
+  padding: 14px 0;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -2277,14 +2389,11 @@ picture {
 /* Redes: uma arte de cada lado e o vídeo no meio, todos com a mesma altura.
    As colunas seguem a proporção das peças: artes 1080x2003, vídeo 1080x1920 */
 .reels {
-  /* largura do vídeo que cabe na tela junto com os controles */
-  --reel: max(280px, calc((100svh - 240px) * 9 / 16));
   display: grid;
   grid-template-columns: 0.9586fr 1fr 0.9586fr;
   gap: 24px;
   align-items: start;
-  max-width: calc(var(--reel) * 2.9172 + 48px);
-  margin: 0 auto 72px;
+  margin: 0 0 72px;
 }
 
 .reels .media {
@@ -2308,8 +2417,6 @@ picture {
   .reels .media--player {
     order: -1;
     grid-column: 1 / -1;
-    justify-self: center;
-    width: min(100%, var(--reel));
   }
 }
 
