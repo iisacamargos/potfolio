@@ -478,4 +478,5 @@ open('projetos/festival-de-natal-equatorial.html','w').write(h)
 # versão em inglês + seletor de idioma
 import runpy
 runpy.run_path(os.path.join(HERE, 'optimize.py'))
+runpy.run_path(os.path.join(HERE, 'videos.py'))
 runpy.run_path(os.path.join(HERE, 'i18n.py'))
