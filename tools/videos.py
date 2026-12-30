@@ -17,8 +17,8 @@ def sources(prefix, name, indent):
     size = lambda f: os.path.getsize(os.path.join(DIR, f))
     av1 = [f'<source src="{prefix}{name}-av1.mp4" type="{AV1}">'] if has(f'{name}-av1.mp4') else []
     mob = [f'<source media="(max-width: 700px)" src="{prefix}{name}-m.mp4" type="video/mp4">'] if has(f'{name}-m.mp4') else []
-    # no celular, vence a mais leve das duas
-    light = mob and av1 and size(f'{name}-m.mp4') < size(f'{name}-av1.mp4')
+    # no celular, a versão leve só vem antes se for bem menor que o AV1
+    light = mob and av1 and size(f'{name}-m.mp4') < 0.8 * size(f'{name}-av1.mp4')
     out = mob + av1 if light else av1 + mob
     if not av1 and has(f'{name}.webm') and size(f'{name}.webm') < size(f'{name}.mp4'):
         out.append(f'<source src="{prefix}{name}.webm" type="video/webm">')
