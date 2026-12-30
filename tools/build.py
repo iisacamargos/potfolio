@@ -315,7 +315,7 @@ h+=vid('latinjazz-colagem',1920,1080,'Colagem animada: o logotipo em papel preto
 h+=sec('Conceito','''<p>O conceito visual do LatinJazz Brazil nasce do reconhecimento de uma sonoridade que pertence ao Brasil. A identidade traduz essa afirmação por meio de cores vibrantes inspiradas na Tropicália, texturas, traços e composições expressivas que refletem a energia brasileira.</p>
         <p>Assim como o próprio Latin Jazz é construído por encontros e atravessamentos culturais, o universo visual explora contrastes, ritmos e diferentes camadas gráficas para criar uma estética viva, diversa e em constante movimento.</p>''')
 h+=sec('Logo','''<p>Logo desenhado à mão, com traços orgânicos que refletem expressividade, movimento e dinamismo. Suas variações para animação exploram elementos abstratos inspirados no universo da música, como figuras de musicistas, rostos, notas musicais e outros símbolos.</p>''')
-h+=vid('latinjazz-logo-bg',1920,1080,'Animação do logotipo LatinJazz Brazil: as letras se montam até formar LATIN JAZZ com o losango da bandeira brasileira',bleed=False,cls='media--logo')
+h+=vid('latinjazz-logo-branco',1920,1080,'Animação do logotipo LatinJazz Brazil: as letras se montam até formar LATIN JAZZ com o losango da bandeira brasileira',bleed=False,cls='media--logo media--alpha')
 # no celular, no lugar do vídeo, o logo em SVG
 k=h.rfind('      </video>\n')+len('      </video>\n')
 h=h[:k]+'      <img class="logo-still" src="../assets/img/latinjazz/logo.svg" width="302" height="498" alt="Logotipo LatinJazz Brazil: LATIN e JAZZ em letras recortadas, com o losango da bandeira e a palavra BRAZIL">\n'+h[k:]
